@@ -102,7 +102,6 @@ Lưu trữ đề bài, phân tích ý tưởng và lời giải chi tiết các 
       <span class="diff-kha">Khá</span>
       <span class="algo-tag">Số học</span>
       <span class="algo-tag">Mô phỏng</span>
-      <span class="algo-tag">Ok con de</span>
     </div>
   </a>
 
