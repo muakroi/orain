@@ -294,7 +294,7 @@ Ta cần tìm quy luật dịch chuyển của một lượt thay vì đổi ch�
 
 ## Phân tích
 
-1. Xử lý số nguyên tố thứ $k$
+### 1. Xử lý số nguyên tố thứ $k$
 
    Với $k = 5 \times 10^5$, ta có số nguyên tố thứ $k$ = 7368787. Các bạn có thể tự tìm ra bằng cách code 1 hàm duyệt số nguyên tố.  
    Do đó, ta có thể sử dụng sàng số nguyên tố - Eratosthenes để lấy danh sách $p_i$
