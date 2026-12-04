@@ -72,75 +72,214 @@ Họ thực hiện $k$ lượt di chuyển: ở lượt $i$, người đang đ�
   </div>
 </div>
 
-#### Minh họa
-* **Lượt 1** (người $1$ đổi chỗ $p_1 = 2$ lần):
+### Minh họa
+
+* **Lượt 1:** người $1$ đổi chỗ $p_1 = 2$ lần
 
 <div class="diagram-box">
-  <svg width="470" height="130" viewBox="0 0 470 130" xmlns="http://www.w3.org/2000/svg" font-family="Consolas, monospace" font-size="14" font-weight="bold">
-    <!-- TRẠNG THÁI 1: Ban đầu [1], 2, 3, 4, 5 -->
+  <svg width="470" height="130" viewBox="0 0 470 130" style="max-width: none;" xmlns="http://www.w3.org/2000/svg" font-family="Consolas, monospace" font-size="14" font-weight="bold">
+    <!-- Trạng thái 1: [1], 2, 3, 4, 5 -->
     <rect x="62" y="13" width="26" height="26" rx="4" fill="#1f2937" stroke="#3fb950" stroke-width="2"/>
     <text x="75" y="26" fill="#3fb950" text-anchor="middle" dominant-baseline="central">1</text>
-
     <circle cx="33" cy="56" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
     <text x="33" y="56" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">2</text>
-
     <circle cx="49" cy="105" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
     <text x="49" y="105" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">3</text>
-
     <circle cx="101" cy="105" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
     <text x="101" y="105" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">4</text>
-
     <circle cx="117" cy="56" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
     <text x="117" y="56" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">5</text>
 
-    <!-- Mũi tên 1 -->
     <line x1="142" y1="68" x2="170" y2="68" stroke="#58a6ff" stroke-width="2"/>
     <polygon points="170,63 178,68 170,73" fill="#58a6ff"/>
 
-    <!-- TRẠNG THÁI 2: Đổi lần 1 -> [2], 1, 3, 4, 5 -->
+    <!-- Trạng thái 2: [2], 1, 3, 4, 5 -->
     <rect x="222" y="13" width="26" height="26" rx="4" fill="#1f2937" stroke="#58a6ff" stroke-width="2"/>
     <text x="235" y="26" fill="#58a6ff" text-anchor="middle" dominant-baseline="central">2</text>
-
     <circle cx="193" cy="56" r="13" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
     <text x="193" y="56" fill="#3fb950" text-anchor="middle" dominant-baseline="central">1</text>
-
     <circle cx="209" cy="105" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
     <text x="209" y="105" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">3</text>
-
     <circle cx="261" cy="105" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
     <text x="261" y="105" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">4</text>
-
     <circle cx="277" cy="56" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
     <text x="277" y="56" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">5</text>
 
-    <!-- Mũi tên 2 -->
     <line x1="302" y1="68" x2="330" y2="68" stroke="#58a6ff" stroke-width="2"/>
     <polygon points="330,63 338,68 330,73" fill="#58a6ff"/>
 
-    <!-- TRẠNG THÁI 3: Đổi lần 2 -> [2], 3, 1, 4, 5 -->
+    <!-- Trạng thái 3: [2], 3, 1, 4, 5 -->
     <rect x="382" y="13" width="26" height="26" rx="4" fill="#1f2937" stroke="#58a6ff" stroke-width="2"/>
     <text x="395" y="26" fill="#58a6ff" text-anchor="middle" dominant-baseline="central">2</text>
-
     <circle cx="353" cy="56" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
     <text x="353" y="56" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">3</text>
-
     <circle cx="369" cy="105" r="13" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
     <text x="369" y="105" fill="#3fb950" text-anchor="middle" dominant-baseline="central">1</text>
-
     <circle cx="421" cy="105" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
     <text x="421" y="105" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">4</text>
-
     <circle cx="437" cy="56" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
     <text x="437" y="56" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">5</text>
+  </svg>
+</div>
+
+* **Lượt 2:** người $2$ đổi chỗ $p_2 = 3$ lần
+
+<div class="diagram-box">
+  <svg width="630" height="130" viewBox="0 0 630 130" style="max-width: none;" xmlns="http://www.w3.org/2000/svg" font-family="Consolas, monospace" font-size="14" font-weight="bold">
+    <!-- Trạng thái 1: [2], 3, 1, 4, 5 -->
+    <rect x="62" y="13" width="26" height="26" rx="4" fill="#1f2937" stroke="#3fb950" stroke-width="2"/>
+    <text x="75" y="26" fill="#3fb950" text-anchor="middle" dominant-baseline="central">2</text>
+    <circle cx="33" cy="56" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="33" y="56" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">3</text>
+    <circle cx="49" cy="105" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="49" y="105" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">1</text>
+    <circle cx="101" cy="105" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="101" y="105" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">4</text>
+    <circle cx="117" cy="56" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="117" y="56" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">5</text>
+
+    <line x1="142" y1="68" x2="170" y2="68" stroke="#58a6ff" stroke-width="2"/>
+    <polygon points="170,63 178,68 170,73" fill="#58a6ff"/>
+
+    <!-- Trạng thái 2: [3], 2, 1, 4, 5 -->
+    <rect x="222" y="13" width="26" height="26" rx="4" fill="#1f2937" stroke="#58a6ff" stroke-width="2"/>
+    <text x="235" y="26" fill="#58a6ff" text-anchor="middle" dominant-baseline="central">3</text>
+    <circle cx="193" cy="56" r="13" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+    <text x="193" y="56" fill="#3fb950" text-anchor="middle" dominant-baseline="central">2</text>
+    <circle cx="209" cy="105" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="209" y="105" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">1</text>
+    <circle cx="261" cy="105" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="261" y="105" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">4</text>
+    <circle cx="277" cy="56" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="277" y="56" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">5</text>
+
+    <line x1="302" y1="68" x2="330" y2="68" stroke="#58a6ff" stroke-width="2"/>
+    <polygon points="330,63 338,68 330,73" fill="#58a6ff"/>
+
+    <!-- Trạng thái 3: [3], 1, 2, 4, 5 -->
+    <rect x="382" y="13" width="26" height="26" rx="4" fill="#1f2937" stroke="#58a6ff" stroke-width="2"/>
+    <text x="395" y="26" fill="#58a6ff" text-anchor="middle" dominant-baseline="central">3</text>
+    <circle cx="353" cy="56" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="353" y="56" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">1</text>
+    <circle cx="369" cy="105" r="13" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+    <text x="369" y="105" fill="#3fb950" text-anchor="middle" dominant-baseline="central">2</text>
+    <circle cx="421" cy="105" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="421" y="105" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">4</text>
+    <circle cx="437" cy="56" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="437" y="56" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">5</text>
+
+    <line x1="462" y1="68" x2="490" y2="68" stroke="#58a6ff" stroke-width="2"/>
+    <polygon points="490,63 498,68 490,73" fill="#58a6ff"/>
+
+    <!-- Trạng thái 4: [3], 1, 4, 2, 5 -->
+    <rect x="542" y="13" width="26" height="26" rx="4" fill="#1f2937" stroke="#58a6ff" stroke-width="2"/>
+    <text x="555" y="26" fill="#58a6ff" text-anchor="middle" dominant-baseline="central">3</text>
+    <circle cx="513" cy="56" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="513" y="56" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">1</text>
+    <circle cx="529" cy="105" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="529" y="105" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">4</text>
+    <circle cx="581" cy="105" r="13" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+    <text x="581" y="105" fill="#3fb950" text-anchor="middle" dominant-baseline="central">2</text>
+    <circle cx="597" cy="56" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="597" y="56" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">5</text>
+  </svg>
+</div>
+
+* **Lượt 3:** người $3$ đổi chỗ $p_3 = 5$ lần
+
+<div class="diagram-box">
+  <svg width="950" height="130" viewBox="0 0 950 130" style="max-width: none;" xmlns="http://www.w3.org/2000/svg" font-family="Consolas, monospace" font-size="14" font-weight="bold">
+    <!-- Trạng thái 1: [3], 1, 4, 2, 5 -->
+    <rect x="62" y="13" width="26" height="26" rx="4" fill="#1f2937" stroke="#3fb950" stroke-width="2"/>
+    <text x="75" y="26" fill="#3fb950" text-anchor="middle" dominant-baseline="central">3</text>
+    <circle cx="33" cy="56" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="33" y="56" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">1</text>
+    <circle cx="49" cy="105" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="49" y="105" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">4</text>
+    <circle cx="101" cy="105" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="101" y="105" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">2</text>
+    <circle cx="117" cy="56" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="117" y="56" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">5</text>
+
+    <line x1="142" y1="68" x2="170" y2="68" stroke="#58a6ff" stroke-width="2"/>
+    <polygon points="170,63 178,68 170,73" fill="#58a6ff"/>
+
+    <!-- Trạng thái 2: [1], 3, 4, 2, 5 -->
+    <rect x="222" y="13" width="26" height="26" rx="4" fill="#1f2937" stroke="#58a6ff" stroke-width="2"/>
+    <text x="235" y="26" fill="#58a6ff" text-anchor="middle" dominant-baseline="central">1</text>
+    <circle cx="193" cy="56" r="13" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+    <text x="193" y="56" fill="#3fb950" text-anchor="middle" dominant-baseline="central">3</text>
+    <circle cx="209" cy="105" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="209" y="105" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">4</text>
+    <circle cx="261" cy="105" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="261" y="105" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">2</text>
+    <circle cx="277" cy="56" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="277" y="56" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">5</text>
+
+    <line x1="302" y1="68" x2="330" y2="68" stroke="#58a6ff" stroke-width="2"/>
+    <polygon points="330,63 338,68 330,73" fill="#58a6ff"/>
+
+    <!-- Trạng thái 3: [1], 4, 3, 2, 5 -->
+    <rect x="382" y="13" width="26" height="26" rx="4" fill="#1f2937" stroke="#58a6ff" stroke-width="2"/>
+    <text x="395" y="26" fill="#58a6ff" text-anchor="middle" dominant-baseline="central">1</text>
+    <circle cx="353" cy="56" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="353" y="56" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">4</text>
+    <circle cx="369" cy="105" r="13" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+    <text x="369" y="105" fill="#3fb950" text-anchor="middle" dominant-baseline="central">3</text>
+    <circle cx="421" cy="105" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="421" y="105" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">2</text>
+    <circle cx="437" cy="56" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="437" y="56" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">5</text>
+
+    <line x1="462" y1="68" x2="490" y2="68" stroke="#58a6ff" stroke-width="2"/>
+    <polygon points="490,63 498,68 490,73" fill="#58a6ff"/>
+
+    <!-- Trạng thái 4: [1], 4, 2, 3, 5 -->
+    <rect x="542" y="13" width="26" height="26" rx="4" fill="#1f2937" stroke="#58a6ff" stroke-width="2"/>
+    <text x="555" y="26" fill="#58a6ff" text-anchor="middle" dominant-baseline="central">1</text>
+    <circle cx="513" cy="56" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="513" y="56" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">4</text>
+    <circle cx="529" cy="105" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="529" y="105" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">2</text>
+    <circle cx="581" cy="105" r="13" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+    <text x="581" y="105" fill="#3fb950" text-anchor="middle" dominant-baseline="central">3</text>
+    <circle cx="597" cy="56" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="597" y="56" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">5</text>
+
+    <line x1="622" y1="68" x2="650" y2="68" stroke="#58a6ff" stroke-width="2"/>
+    <polygon points="650,63 658,68 650,73" fill="#58a6ff"/>
+
+    <!-- Trạng thái 5: [1], 4, 2, 5, 3 -->
+    <rect x="702" y="13" width="26" height="26" rx="4" fill="#1f2937" stroke="#58a6ff" stroke-width="2"/>
+    <text x="715" y="26" fill="#58a6ff" text-anchor="middle" dominant-baseline="central">1</text>
+    <circle cx="673" cy="56" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="673" y="56" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">4</text>
+    <circle cx="689" cy="105" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="689" y="105" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">2</text>
+    <circle cx="741" cy="105" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="741" y="105" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">5</text>
+    <circle cx="757" cy="56" r="13" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+    <text x="757" y="56" fill="#3fb950" text-anchor="middle" dominant-baseline="central">3</text>
+
+    <line x1="782" y1="68" x2="810" y2="68" stroke="#58a6ff" stroke-width="2"/>
+    <polygon points="810,63 818,68 810,73" fill="#58a6ff"/>
+
+    <!-- Trạng thái 6: [3], 4, 2, 5, 1 -->
+    <rect x="862" y="13" width="26" height="26" rx="4" fill="#1f2937" stroke="#3fb950" stroke-width="2"/>
+    <text x="875" y="26" fill="#3fb950" text-anchor="middle" dominant-baseline="central">3</text>
+    <circle cx="833" cy="56" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="833" y="56" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">4</text>
+    <circle cx="849" cy="105" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="849" y="105" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">2</text>
+    <circle cx="901" cy="105" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="901" y="105" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">5</text>
+    <circle cx="917" cy="56" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="917" y="56" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">1</text>
   </svg>
   <div class="diagram-caption">Ô vuông xanh dương là vị trí xuất phát; vòng tròn xanh lá là người đang thực hiện lượt đổi chỗ.</div>
 </div>
 
-* **Lượt 2 ($p_2 = 3$):** `[2], 3, 1, 4, 5` $\rightarrow$ `[3], 1, 4, 2, 5`
-* **Lượt 3 ($p_3 = 5$):** `[3], 1, 4, 2, 5` $\rightarrow$ `[3], 4, 2, 5, 1`
-
 Kết thúc $3$ lượt, đứng bên phải người $1$ là **$3$** và bên trái là **$5$**.
-
 ---
 
 ### 1. Hướng tư duy
