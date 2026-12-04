@@ -75,6 +75,99 @@
       border-radius: 20px !important;
     }
   </style>
+
+<style>
+  /* --- Khung Ví dụ INPUT / OUTPUT trải ngang toàn trang --- */
+  .test-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Chia đôi đều 2 cột 50% - 50% */
+    gap: 14px;
+    width: 100%;
+    margin: 14px 0 20px 0;
+  }
+
+  /* Tự xếp dọc thành 1 cột nếu xem trên màn hình điện thoại nhỏ */
+  @media (max-width: 600px) {
+    .test-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .test-box {
+    background-color: #161b22 !important;
+    border: 1px solid #30363d !important;
+    border-radius: 8px !important;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .test-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1f242c !important;
+    border-bottom: 1px solid #30363d !important;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #8b949e;
+    letter-spacing: 0.5px;
+  }
+
+  .copy-btn {
+    background-color: #21262d !important;
+    color: #c9d1d9 !important;
+    border: 1px solid #30363d !important;
+    border-radius: 5px !important;
+    padding: 3px 10px !important;
+    font-size: 0.8rem !important;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .copy-btn:hover {
+    background-color: #30363d !important;
+    color: #ffffff !important;
+  }
+
+  .copy-btn.copied {
+    background-color: rgba(63, 185, 80, 0.15) !important;
+    color: #3fb950 !important;
+    border-color: #3fb950 !important;
+  }
+
+  .test-data {
+    margin: 0 !important;
+    padding: 12px 14px !important;
+    background: transparent !important;
+    color: #e6edf3 !important;
+    font-family: Consolas, "Courier New", monospace !important;
+    font-size: 0.95rem !important;
+    line-height: 1.5 !important;
+    overflow-x: auto;
+  }
+</style>
+
+<script>
+  function copyTest(btn) {
+    const box = btn.closest('.test-box');
+    const rawText = box.querySelector('.test-data').innerText;
+    // Loại bỏ dòng trống thừa ở đầu/cuối nhưng giữ nguyên định dạng nhiều dòng bên trong
+    const cleanText = rawText.replace(/^\n+|\n+$/g, '');
+
+    navigator.clipboard.writeText(cleanText).then(() => {
+      const original = btn.innerText;
+      btn.innerText = '✓ Đã copy';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.innerText = original;
+        btn.classList.remove('copied');
+      }, 1500);
+    });
+  }
+</script>
   
   <head>
     <meta charset="UTF-8">
