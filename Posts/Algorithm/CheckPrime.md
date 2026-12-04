@@ -1,6 +1,6 @@
 <a href="../ThuatToan.html" class="back-btn">← Quay lại </a>
 
-Code C++: 
+# Code C++: 
 ```cpp
 bool prime(int num){
     if(num <= 1) return false;
