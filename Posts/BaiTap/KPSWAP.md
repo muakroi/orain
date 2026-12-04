@@ -54,9 +54,23 @@ Họ thực hiện $k$ lượt di chuyển: ở lượt $i$, người đang đ�
 
 ### Ví dụ
 
-| `INPUT` | `OUTPUT` |
-| :--- | :--- |
-| `5 3 1` | `3 5` |
+<div class="test-grid">
+  <div class="test-box">
+    <div class="test-header">
+      <span>INPUT</span>
+      <button class="copy-btn" onclick="copyTest(this)">Copy</button>
+    </div>
+    <pre class="test-data">5 3 1</pre>
+  </div>
+
+  <div class="test-box">
+    <div class="test-header">
+      <span>OUTPUT</span>
+      <button class="copy-btn" onclick="copyTest(this)">Copy</button>
+    </div>
+    <pre class="test-data">3 5</pre>
+  </div>
+</div>
 
 #### Minh họa Lượt 1 (người $1$ đổi chỗ $p_1 = 2$ lần):
 
