@@ -36,7 +36,7 @@ title: C. Người bên cạnh [KPSWAP]
   }
 </style>
 
-<a href="../GiaiBai.html" style="color: #58a6ff; text-decoration: none; font-weight: bold;">← Quay lại danh sách Giải bài</a>
+<a href="../GiaiBai.html" class="back-btn">← Quay lại </a>
 
 # C. Người bên cạnh [KPSWAP]
 
