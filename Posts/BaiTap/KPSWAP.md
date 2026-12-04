@@ -52,7 +52,7 @@ Họ thực hiện $k$ lượt di chuyển: ở lượt $i$, người đang đ�
 #### Ouput
 * **Dòng 1:** Hai số nguyên lần lượt là người bên phải và người bên trái của người $t$.
 
-### Ví dụ
+#### Ví dụ
 
 <div class="test-grid">
   <div class="test-box">
@@ -72,7 +72,7 @@ Họ thực hiện $k$ lượt di chuyển: ở lượt $i$, người đang đ�
   </div>
 </div>
 
-### Minh họa
+## Minh họa
 
 * **Lượt 1:** Người $1$ đổi chỗ $p_1 = 2$ lần
 
@@ -286,13 +286,15 @@ Kết thúc $3$ lượt, đứng bên phải người $1$ là **$3$** và bên t
 
 ---
 
-### 1. Hướng tư duy
+## Góc nhìn ban đầu
 
 Nếu mô phỏng đúng theo mô tả đề bài với $k = 5 \times 10^5$, số nguyên tố thứ $5 \times 10^5$ là $p_k \approx 7.3 \times 10^6$. Tổng số lần đổi chỗ lên tới $\sum p_i \approx 1.8 \times 10^{12}$ phép tính, chắc chắn bị **TLE**.
 
 Ta cần tìm quy luật dịch chuyển của một lượt thay vì đổi chỗ từng bước lẻ.
 
-### 2. Các nhận xét quan trọng
+## Phân tích
+
+
 
 <div class="note-box">
   <span class="note-title">💡 Nhận xét 1: Tính chất chu kỳ trên vòng tròn</span>
@@ -310,7 +312,7 @@ Ta cần tìm quy luật dịch chuyển của một lượt thay vì đổi ch�
   </ul>
 </div>
 
-### 3. Các cách giải
+## Hướng làm 
 
 * **Cách 1 (Subtask nhỏ - Mô phỏng mảng thường):**
   * Dùng sàng nguyên tố tìm $k$ số nguyên tố đầu tiên.
@@ -322,7 +324,7 @@ Ta cần tìm quy luật dịch chuyển của một lượt thay vì đổi ch�
   * Trong C++, thư viện mở rộng `__gnu_cxx::rope<int>` hỗ trợ xóa và chèn tại vị trí bất kỳ trong thời gian $O(\log n)$.
   * **Độ phức tạp:** $O(P \log \log P + k \log n)$ (với $P \approx 7.4 \times 10^6$ là giới hạn sàng nguyên tố), chạy dưới $0.4\text{s}$.
 
-### 4. Code mẫu C++
+## Code mẫu C++
 
 ```cpp
 //Made by: orain - CHV BD - Viet Nam
