@@ -276,7 +276,10 @@ Họ thực hiện $k$ lượt di chuyển: ở lượt $i$, người đang đ�
     <circle cx="917" cy="56" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
     <text x="917" y="56" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">1</text>
   </svg>
-  <div class="diagram-caption">Ô vuông xanh dương là vị trí xuất phát; vòng tròn xanh lá là người đang thực hiện lượt đổi chỗ.</div>
+</div>
+
+<div class="diagram-caption" style="text-align: center; margin-top: -6px; margin-bottom: 16px;">
+  Ô vuông xanh dương là vị trí xuất phát; vòng tròn xanh lá là người đang thực hiện lượt đổi chỗ.
 </div>
 
 Kết thúc $3$ lượt, đứng bên phải người $1$ là **$3$** và bên trái là **$5$**.
