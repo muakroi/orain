@@ -283,6 +283,7 @@ Họ thực hiện $k$ lượt di chuyển: ở lượt $i$, người đang đ�
 </div>
 
 Kết thúc $3$ lượt, đứng bên phải người $1$ là **$3$** và bên trái là **$5$**.
+
 ---
 
 ### 1. Hướng tư duy
