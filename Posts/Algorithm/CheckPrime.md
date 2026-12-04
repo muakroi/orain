@@ -1,4 +1,4 @@
-<a href="../BaiViet.html" class="back-btn">← Quay lại </a>
+<a href="../ThuatToan.html" class="back-btn">← Quay lại </a>
 
 Code C++: 
 ```cpp
