@@ -1,4 +1,4 @@
-<a href="../BaiViet.html" class="back-btn">← Quay lại </a>
+<a href="BaiViet.html" class="back-btn">← Quay lại </a>
 # 📚 Thuật Toán
 
 Tổng hợp các thuật toán mà tôi đã tìm hiểu và cài đặt.
