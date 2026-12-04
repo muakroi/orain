@@ -1,6 +1,6 @@
 ---
 layout: default
-title: C. Người bên cạnh [KPSWAP]
+title: KPSWAP
 ---
 
 <style>
