@@ -38,7 +38,7 @@ title: KPSWAP
 
 <a href="../GiaiBai.html" class="back-btn">← Quay lại </a>
 
-# [KPSWAP] Người bên cạnh
+# KPSWAP - Người bên cạnh
 
 Có $n$ người (đánh số $1, 2, \dots, n$) đứng thành vòng tròn theo chiều ngược chiều kim đồng hồ, hướng vào tâm vòng tròn. Vị trí ban đầu của người số $1$ gọi là **vị trí xuất phát**.
 
