@@ -54,7 +54,7 @@ Họ thực hiện $k$ lượt di chuyển: ở lượt $i$, người đang đ�
 
 ### Ví dụ
 
-| `kpswap.inp` | `kpswap.out` |
+| `INPUT` | `OUTPUT` |
 | :--- | :--- |
 | `5 3 1` | `3 5` |
 
