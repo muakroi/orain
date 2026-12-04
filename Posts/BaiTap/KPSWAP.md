@@ -288,7 +288,7 @@ Kết thúc $3$ lượt, đứng bên phải người $1$ là **$3$** và bên t
 
 ### 1. Hướng tư duy
 
-Nếu mô phỏng đúng theo mô tả đề bài: với $k = 5 \times 10^5$, số nguyên tố thứ $500\,000$ là $p_k \approx 7.3 \times 10^6$. Tổng số lần đổi chỗ lên tới $\sum p_i \approx 1.8 \times 10^{12}$ phép tính, chắc chắn bị **TLE (Quá thời gian)**.
+Nếu mô phỏng đúng theo mô tả đề bài với $k = 5 \times 10^5$, số nguyên tố thứ $500\,000$ là $p_k \approx 7.3 \times 10^6$. Tổng số lần đổi chỗ lên tới $\sum p_i \approx 1.8 \times 10^{12}$ phép tính, chắc chắn bị **TLE**.
 
 Ta cần tìm quy luật dịch chuyển của một lượt thay vì đổi chỗ từng bước lẻ.
 
