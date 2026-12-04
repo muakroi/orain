@@ -87,7 +87,7 @@ title: Giải bài
   }
 </style>
 
-<a href="BaiViet.html" style="color: #58a6ff; text-decoration: none; font-weight: bold;">← Quay lại danh mục Bài viết</a>
+<a href="BaiViet.html" class="back-btn">← Quay lại </a>
 
 # 🧩 Giải Bài Tập
 
