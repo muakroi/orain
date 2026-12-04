@@ -22,7 +22,7 @@ Chọn chuyên mục bạn muốn khám phá:
   <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
     <div>
       <h2 style="margin-top: 0;">🧩 Giải bài</h2>
-      <p>Tuyển tập các bài toán hay từ các kỳ thi, kèm tóm tắt đề bài, phân tích hướng tư duy và cài đặt tối ưu.</p>
+      <p>Tuyển tập các bài tập hay từ các kỳ thi, kèm tóm tắt đề bài, phân tích hướng tư duy và cài đặt tối ưu.</p>
     </div>
     <a href="GiaiBai.html" style="display: block; text-align: center; background-color: #157878; color: white; padding: 12px; border-radius: 6px; text-decoration: none; font-weight: bold; margin-top: 20px;">Xem danh sách Giải bài →</a>
   </div>
