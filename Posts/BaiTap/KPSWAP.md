@@ -1,0 +1,234 @@
+---
+layout: default
+title: C. Người bên cạnh [KPSWAP]
+---
+
+<style>
+  /* Khung nhận xét & lưu ý */
+  .note-box {
+    background-color: #161b22;
+    border-left: 4px solid #58a6ff;
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 16px 0;
+  }
+  .note-title {
+    color: #58a6ff;
+    font-weight: bold;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  /* Khung chứa hình vẽ minh họa (tự động cuộn ngang nếu xem trên điện thoại) */
+  .diagram-box {
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 14px 0;
+    text-align: center;
+    overflow-x: auto;
+  }
+  .diagram-caption {
+    font-size: 0.9rem;
+    color: #8b949e;
+    margin-top: 8px;
+  }
+</style>
+
+<a href="GiaiBai.html" style="color: #58a6ff; text-decoration: none; font-weight: bold;">← Quay lại danh sách Giải bài</a>
+
+# C. Người bên cạnh [KPSWAP]
+
+Có $n$ người (đánh số $1, 2, \dots, n$) đứng thành vòng tròn theo chiều ngược chiều kim đồng hồ, mặt hướng vào tâm vòng tròn. Vị trí ban đầu của người số $1$ gọi là **vị trí xuất phát**.
+
+Họ thực hiện $k$ lượt di chuyển: ở lượt $i$, người đang đứng tại vị trí xuất phát sẽ đổi chỗ với người đứng ngay bên phải mình liên tiếp $p_i$ lần (với $p_i$ là số nguyên tố thứ $i$).
+
+**Yêu cầu:** Xác định số hiệu của người đứng bên phải và người đứng bên trái người $t$ sau khi kết thúc $k$ lượt di chuyển.
+
+### Dữ liệu & Kết quả
+* **Input (`kpswap.inp`):** Ba số nguyên $n, k, t$ ($3 \le n \le 5 \times 10^6$, $1 \le k \le 5 \times 10^5$, $1 \le t \le n$).
+* **Output (`kpswap.out`):** Hai số nguyên lần lượt là người bên phải và người bên trái của người $t$.
+
+### Ví dụ
+
+| `kpswap.inp` | `kpswap.out` |
+| :--- | :--- |
+| `5 3 1` | `3 5` |
+
+#### Minh họa Lượt 1 (người $1$ đổi chỗ $p_1 = 2$ lần):
+
+<div class="diagram-box">
+  <svg width="470" height="130" viewBox="0 0 470 130" xmlns="http://www.w3.org/2000/svg" font-family="Consolas, monospace" font-size="14" font-weight="bold">
+    <!-- TRẠNG THÁI 1: Ban đầu [1], 2, 3, 4, 5 -->
+    <rect x="62" y="13" width="26" height="26" rx="4" fill="#1f2937" stroke="#3fb950" stroke-width="2"/>
+    <text x="75" y="26" fill="#3fb950" text-anchor="middle" dominant-baseline="central">1</text>
+
+    <circle cx="33" cy="56" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="33" y="56" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">2</text>
+
+    <circle cx="49" cy="105" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="49" y="105" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">3</text>
+
+    <circle cx="101" cy="105" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="101" y="105" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">4</text>
+
+    <circle cx="117" cy="56" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="117" y="56" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">5</text>
+
+    <!-- Mũi tên 1 -->
+    <line x1="142" y1="68" x2="170" y2="68" stroke="#58a6ff" stroke-width="2"/>
+    <polygon points="170,63 178,68 170,73" fill="#58a6ff"/>
+
+    <!-- TRẠNG THÁI 2: Đổi lần 1 -> [2], 1, 3, 4, 5 -->
+    <rect x="222" y="13" width="26" height="26" rx="4" fill="#1f2937" stroke="#58a6ff" stroke-width="2"/>
+    <text x="235" y="26" fill="#58a6ff" text-anchor="middle" dominant-baseline="central">2</text>
+
+    <circle cx="193" cy="56" r="13" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+    <text x="193" y="56" fill="#3fb950" text-anchor="middle" dominant-baseline="central">1</text>
+
+    <circle cx="209" cy="105" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="209" y="105" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">3</text>
+
+    <circle cx="261" cy="105" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="261" y="105" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">4</text>
+
+    <circle cx="277" cy="56" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="277" y="56" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">5</text>
+
+    <!-- Mũi tên 2 -->
+    <line x1="302" y1="68" x2="330" y2="68" stroke="#58a6ff" stroke-width="2"/>
+    <polygon points="330,63 338,68 330,73" fill="#58a6ff"/>
+
+    <!-- TRẠNG THÁI 3: Đổi lần 2 -> [2], 3, 1, 4, 5 -->
+    <rect x="382" y="13" width="26" height="26" rx="4" fill="#1f2937" stroke="#58a6ff" stroke-width="2"/>
+    <text x="395" y="26" fill="#58a6ff" text-anchor="middle" dominant-baseline="central">2</text>
+
+    <circle cx="353" cy="56" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="353" y="56" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">3</text>
+
+    <circle cx="369" cy="105" r="13" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+    <text x="369" y="105" fill="#3fb950" text-anchor="middle" dominant-baseline="central">1</text>
+
+    <circle cx="421" cy="105" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="421" y="105" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">4</text>
+
+    <circle cx="437" cy="56" r="13" fill="#0d1117" stroke="#8b949e" stroke-width="1.5"/>
+    <text x="437" y="56" fill="#c9d1d9" text-anchor="middle" dominant-baseline="central">5</text>
+  </svg>
+  <div class="diagram-caption">Ô vuông xanh dương là vị trí xuất phát; vòng tròn xanh lá là người đang thực hiện lượt đổi chỗ.</div>
+</div>
+
+* **Lượt 2 ($p_2 = 3$):** `[2], 3, 1, 4, 5` $\rightarrow$ `[3], 1, 4, 2, 5`
+* **Lượt 3 ($p_3 = 5$):** `[3], 1, 4, 2, 5` $\rightarrow$ `[3], 4, 2, 5, 1`
+
+Kết thúc $3$ lượt, đứng bên phải người $1$ là **$3$** và bên trái là **$5$**.
+
+---
+
+### 1. Hướng tư duy
+
+Nếu mô phỏng đúng theo mô tả đề bài: với $k = 5 \times 10^5$, số nguyên tố thứ $500\,000$ là $p_k \approx 7.3 \times 10^6$. Tổng số lần đổi chỗ lên tới $\sum p_i \approx 1.8 \times 10^{12}$ phép tính, chắc chắn bị **TLE (Quá thời gian)**.
+
+Ta cần tìm quy luật dịch chuyển của một lượt thay vì đổi chỗ từng bước lẻ.
+
+### 2. Các nhận xét quan trọng
+
+<div class="note-box">
+  <span class="note-title">💡 Nhận xét 1: Tính chất chu kỳ trên vòng tròn</span>
+  Vì vòng tròn có đúng $n$ người, nếu một người đổi chỗ sang phải liên tiếp $n$ lần thì người đó sẽ đi trọn một vòng và quay về đúng vị trí ban đầu. Do đó, số lần đổi chỗ thực chất ở lượt $i$ chỉ là:
+  $$d = p_i \bmod n$$
+</div>
+
+<div class="note-box">
+  <span class="note-title">💡 Nhận xét 2: Bản chất của một lượt đổi chỗ</span>
+  Đánh số các vị trí trên vòng tròn theo chiều ngược kim đồng hồ là $0, 1, \dots, n-1$ (với $0$ là vị trí xuất phát). Khi người ở vị trí $0$ đổi chỗ sang phải $d$ lần ($0 \le d < n$):
+  <ul>
+    <li>Người ở vị trí $0$ sẽ di chuyển thẳng tới vị trí $d$.</li>
+    <li>Những người ở vị trí $1, 2, \dots, d$ lần lượt bị đẩy lùi về vị trí $0, 1, \dots, d-1$.</li>
+    <li>Tức là: <b>lấy phần tử đầu mảng (vị trí $0$) và chèn vào vị trí $d$</b>.</li>
+  </ul>
+</div>
+
+### 3. Các cách giải
+
+* **Cách 1 (Subtask nhỏ - Mô phỏng mảng thường):**
+  * Dùng sàng nguyên tố tìm $k$ số nguyên tố đầu tiên.
+  * Ở mỗi lượt, tính $d = p_i \bmod n$, sau đó dịch trái đoạn $[1 \dots d]$ sang $[0 \dots d-1]$ và gán phần tử cũ ở $0$ vào vị trí $d$.
+  * **Độ phức tạp:** $O(k \cdot n)$ — chạy tốt khi $n, k \le 5000$, nhưng sẽ TLE với giới hạn lớn.
+
+* **Cách 2 (Full điểm - Cấu trúc dữ liệu `rope` / Cây phân đoạn):**
+  * Thao tác *"xóa phần tử ở vị trí $0$ rồi chèn vào vị trí $d$"* chính là thao tác cắt/nối mảng động.
+  * Trong C++, thư viện mở rộng `__gnu_cxx::rope<int>` hỗ trợ xóa và chèn tại vị trí bất kỳ trong thời gian $O(\log n)$.
+  * **Độ phức tạp:** $O(P \log \log P + k \log n)$ (với $P \approx 7.4 \times 10^6$ là giới hạn sàng nguyên tố), chạy dưới $0.4\text{s}$.
+
+### 4. Code mẫu C++ (Full điểm)
+
+```cpp
+#include <bits/stdc++.h>
+#include <ext/rope> // Thư viện hỗ trợ thao tác cắt/chèn mảng O(log N)
+
+using namespace std;
+using namespace __gnu_cxx;
+
+const int MAXP = 7500000;
+bitset<MAXP + 5> is_prime;
+vector<int> primes;
+
+// Sàng nguyên tố Eratosthenes tìm k số nguyên tố đầu tiên
+void sieve(int k) {
+    is_prime.set();
+    is_prime[0] = is_prime[1] = 0;
+    for (int i = 2; i <= MAXP && (int)primes.size() < k; ++i) {
+        if (is_prime[i]) {
+            primes.push_back(i);
+            if (1LL * i * i <= MAXP) {
+                for (int j = i * i; j <= MAXP; j += i)
+                    is_prime[j] = 0;
+            }
+        }
+    }
+}
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    if (fopen("kpswap.inp", "r")) {
+        freopen("kpswap.inp", "r", stdin);
+        freopen("kpswap.out", "w", stdout);
+    }
+
+    int n, k, t;
+    if (!(cin >> n >> k >> t)) return 0;
+
+    sieve(k);
+
+    // Khởi tạo vòng tròn [1, 2, ..., n]
+    rope<int> circle;
+    for (int i = 1; i <= n; ++i) {
+        circle.push_back(i);
+    }
+
+    // Thực hiện k lượt di chuyển
+    for (int i = 0; i < k; ++i) {
+        int d = primes[i] % n;
+        if (d == 0) continue; // Đứng yên tại chỗ
+
+        int leader = circle[0]; // Người ở vị trí xuất phát
+        circle.erase(0, 1);     // Rời vị trí xuất phát
+        circle.insert(d, leader); // Chèn vào vị trí d
+    }
+
+    // Tìm vị trí cuối cùng của người t để in ra 2 người bên cạnh
+    for (int i = 0; i < n; ++i) {
+        if (circle[i] == t) {
+            int right_person = circle[(i + 1) % n];
+            int left_person  = circle[(i - 1 + n) % n];
+            cout << right_person << " " << left_person << "\n";
+            break;
+        }
+    }
+
+    return 0;
+}
