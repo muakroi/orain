@@ -4,36 +4,107 @@ title: Giải bài
 ---
 
 <style>
-  /* Nhãn hiển thị độ khó */
-  .diff-easy { color: #3fb950; border: 1px solid #3fb950; padding: 2px 10px; border-radius: 20px; font-size: 0.85em; font-weight: bold; }
-  .diff-med  { color: #d29922; border: 1px solid #d29922; padding: 2px 10px; border-radius: 20px; font-size: 0.85em; font-weight: bold; }
-  .diff-hard { color: #f85149; border: 1px solid #f85149; padding: 2px 10px; border-radius: 20px; font-size: 0.85em; font-weight: bold; }
-  
-  .card-meta {
+  /* Danh sách trượt dọc từ trên xuống */
+  .prob-list {
     display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  /* Từng thanh bài tập (bấm vào cả thanh để mở bài) */
+  .prob-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 14px 20px;
+    text-decoration: none !important;
+    transition: all 0.2s ease;
+  }
+
+  .prob-row:hover {
+    background-color: #1f242c;
+    border-color: #58a6ff;
+    transform: translateX(4px);
+  }
+
+  /* Tên bài */
+  .prob-title {
+    color: #f0f6fc;
+    font-size: 1.08rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+
+  .prob-row:hover .prob-title {
+    color: #58a6ff;
+  }
+
+  /* Cụm nhãn bên phải */
+  .prob-badges {
+    display: flex;
+    align-items: center;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 12px;
-    align-items: center;
+  }
+
+  /* 3 mức độ khó: Dễ - Khá - Khó */
+  .diff-de, .diff-kha, .diff-kho {
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+  .diff-de {
+    color: #3fb950;
+    background-color: rgba(63, 185, 80, 0.12);
+    border: 1px solid rgba(63, 185, 80, 0.4);
+  }
+  .diff-kha {
+    color: #d29922;
+    background-color: rgba(210, 153, 34, 0.12);
+    border: 1px solid rgba(210, 153, 34, 0.4);
+  }
+  .diff-kho {
+    color: #f85149;
+    background-color: rgba(248, 81, 73, 0.12);
+    border: 1px solid rgba(248, 81, 73, 0.4);
+  }
+
+  /* Nhãn thuật toán */
+  .algo-tag {
+    font-size: 0.8rem;
+    color: #8b949e;
+    background-color: #0d1117;
+    border: 1px solid #30363d;
+    padding: 3px 10px;
+    border-radius: 20px;
   }
 </style>
 
-<a href="BaiViet.html" class="back-btn">← Quay lại </a>
+<a href="BaiViet.html" style="color: #58a6ff; text-decoration: none; font-weight: bold;">← Quay lại danh mục Bài viết</a>
 
 # 🧩 Giải Bài Tập
 
 Lưu trữ đề bài, phân tích ý tưởng và lời giải chi tiết các bài lập trình thi đấu hay.
 
-<div class="card-grid">
-  <!-- Bài mẫu: KPSWAP -->
-  <div class="card">
-    <div class="card-meta">
-      <span class="diff-med">Trung bình</span>
-      <span class="tag">Số học</span>
-      <span class="tag">Mô phỏng</span>
+<div class="prob-list">
+
+  <!-- Bài 1: KPSWAP -->
+  <a href="kpswap.html" class="prob-row">
+    <span class="prob-title">KPSWAP</span>
+    <div class="prob-badges">
+      <span class="diff-kha">Khá</span>
+      <span class="algo-tag">Số học</span>
+      <span class="algo-tag">Mô phỏng</span>
     </div>
-    <h3>C. Người bên cạnh [KPSWAP]</h3>
-    <p>Xác định 2 người đứng cạnh người số hiệu $t$ trên vòng tròn sau $k$ lượt đổi chỗ theo số nguyên tố.</p>
-    <a href="kpswap.html" style="display: block; text-align: center; background-color: #157878; color: white; padding: 10px; border-radius: 6px; text-decoration: none; font-weight: bold; margin-top: 15px;">Xem lời giải →</a>
-  </div>
+  </a>
+
+  <!-- Sau này thêm bài mới, chỉ cần copy khối <a href="...">...</a> ở trên và dán xuống dưới đây -->
+
 </div>
