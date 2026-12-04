@@ -325,71 +325,71 @@ Ta cần tìm quy luật dịch chuyển của một lượt thay vì đổi ch�
 ### 4. Code mẫu C++ (Full điểm)
 
 ```cpp
+//Made by: orain - CHV BD - Viet Nam 
 #include <bits/stdc++.h>
-#include <ext/rope> // Thư viện hỗ trợ thao tác cắt/chèn mảng O(log N)
-
 using namespace std;
-using namespace __gnu_cxx;
 
-const int MAXP = 7500000;
-bitset<MAXP + 5> is_prime;
-vector<int> primes;
+const int MAXPRIME = 7368787; 
+int n, k, t;
+bool is_prime[MAXPRIME + 1]; 
+vector <int> list_prime; 
 
-// Sàng nguyên tố Eratosthenes tìm k số nguyên tố đầu tiên
-void sieve(int k) {
-    is_prime.set();
-    is_prime[0] = is_prime[1] = 0;
-    for (int i = 2; i <= MAXP && (int)primes.size() < k; ++i) {
-        if (is_prime[i]) {
-            primes.push_back(i);
-            if (1LL * i * i <= MAXP) {
-                for (int j = i * i; j <= MAXP; j += i)
-                    is_prime[j] = 0;
-            }
-        }
-    }
+void sieve(){
+	for(int i = 2; i <= MAXPRIME; i++){
+		is_prime[i] = 1; 
+	}
+	for(int i = 2; i * i <= MAXPRIME; i++){
+		if(is_prime[i]){
+			for(int j = i * i; j <= MAXPRIME; j += i){
+				is_prime[j] = 0; 
+			}
+		}
+	}
+	for(int i = 2; i <= MAXPRIME; i++){
+		if(is_prime[i]){
+			list_prime.push_back(i); 
+		}
+	}
 }
 
-int main() {
-    ios_base::sync_with_stdio(false);
-    cin.tie(nullptr);
+int f(int x, int p){
+	if(x == 0) return p % n; 
+	int r = p % n, q = p / n; 
+	int y = 1 + (((x - 1 - q) % (n - 1) + (n - 1)) % (n - 1)); 
+	if(y <= r) y--; 
+	return y; 
+}
 
-    if (fopen("kpswap.inp", "r")) {
-        freopen("kpswap.inp", "r", stdin);
-        freopen("kpswap.out", "w", stdout);
-    }
+int rev_f(int x, int p){
+	int r = p % n, q = p / n, z = 0; 
+	if(x < r) z = x + 1; 
+	else if(x == r) z = 0; 
+	else if(x > r) z = x; 
+	int y = 0; 
+	if(z > 0) y = 1 + ((z - 1 + q) % (n - 1)); 
+	return y; 
+}
 
-    int n, k, t;
-    if (!(cin >> n >> k >> t)) return 0;
+void solve(){
+	cin >> n >> k >> t; 
+	sieve(); 
+	t--; 
+	for(int i = 0; i < k; i++){
+		int p = list_prime[i]; 
+		t = f(t, p); 
+	}
+	int left = (t - 1 + n) % n; 
+	int right = (t + 1) % n; 
+	for(int i = k - 1; i >= 0; i--){
+		int p = list_prime[i]; 
+		left = rev_f(left, p); 
+		right = rev_f(right, p); 
+	}
+	cout << right + 1 << ' ' << left + 1 << '\n';
+}
 
-    sieve(k);
-
-    // Khởi tạo vòng tròn [1, 2, ..., n]
-    rope<int> circle;
-    for (int i = 1; i <= n; ++i) {
-        circle.push_back(i);
-    }
-
-    // Thực hiện k lượt di chuyển
-    for (int i = 0; i < k; ++i) {
-        int d = primes[i] % n;
-        if (d == 0) continue; // Đứng yên tại chỗ
-
-        int leader = circle[0]; // Người ở vị trí xuất phát
-        circle.erase(0, 1);     // Rời vị trí xuất phát
-        circle.insert(d, leader); // Chèn vào vị trí d
-    }
-
-    // Tìm vị trí cuối cùng của người t để in ra 2 người bên cạnh
-    for (int i = 0; i < n; ++i) {
-        if (circle[i] == t) {
-            int right_person = circle[(i + 1) % n];
-            int left_person  = circle[(i - 1 + n) % n];
-            cout << right_person << " " << left_person << "\n";
-            break;
-        }
-    }
-
-    return 0;
+int main(){
+    solve(); 
+    return 0; 
 }
 ```
