@@ -1,31 +1,30 @@
-# 📚 Thuật Toán
+---
+layout: default
+title: Bài viết
+---
 
-Tổng hợp các thuật toán mà tôi đã tìm hiểu và cài đặt.
+# 🗂️ Danh Mục Bài Viết
 
-<div class="card-grid">
-  
-  <!-- Thẻ bài viết 1 -->
-  <div class="algo-card">
-    <span class="card-tag">Số học</span>
-    <h3>Kiểm tra Số nguyên tố</h3>
-    <p>Thuật toán tối ưu kiểm tra một số nguyên $N$ có phải là số nguyên tố hay không với độ phức tạp $O(\sqrt{N})$.</p>
-    <a href="Algorithm/CheckPrime.html" class="card-btn">Đọc bài viết →</a>
+Chọn chuyên mục bạn muốn khám phá:
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 25px;">
+
+  <!-- Mục 1: Thuật toán -->
+  <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+    <div>
+      <h2 style="margin-top: 0;">📚 Thuật toán</h2>
+      <p>Hệ thống kiến thức nền tảng, lý thuyết chuyên sâu, độ phức tạp và code mẫu chuẩn C++ cho các thuật toán thường gặp.</p>
+    </div>
+    <a href="ThuatToan.html" style="display: block; text-align: center; background-color: #157878; color: white; padding: 12px; border-radius: 6px; text-decoration: none; font-weight: bold; margin-top: 20px;">Khám phá Thuật toán →</a>
   </div>
 
-  <!-- Thẻ bài viết 2 -->
-  <div class="algo-card">
-    <span class="card-tag">Đồ thị</span>
-    <h3>Dijkstra</h3>
-    <p>Tìm đường đi ngắn nhất từ một đỉnh nguồn tới tất cả các đỉnh còn lại trong đồ thị trọng số không âm.</p>
-    <a href="Algorithm/Diktra" class="card-btn">Đọc bài viết →</a>
-  </div>
-
-  <!-- Thẻ bài viết 3 -->
-  <div class="algo-card">
-    <span class="card-tag">Số học</span>
-    <h3>Linear Basis</h3>
-    <p>Tạo ra một tập con rất nhỏ nhưng mang sức mạnh tương đương một tập khổng lồ trong xử lý $XOR$.</p>
-    <a href="Algorithm/LinearBasis" class="card-btn">Đọc bài viết →</a>
+  <!-- Mục 2: Giải bài -->
+  <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+    <div>
+      <h2 style="margin-top: 0;">🧩 Giải bài</h2>
+      <p>Tuyển tập các bài toán hay từ các kỳ thi, kèm tóm tắt đề bài, phân tích hướng tư duy và cài đặt tối ưu.</p>
+    </div>
+    <a href="GiaiBai.html" style="display: block; text-align: center; background-color: #157878; color: white; padding: 12px; border-radius: 6px; text-decoration: none; font-weight: bold; margin-top: 20px;">Xem danh sách Giải bài →</a>
   </div>
 
 </div>
