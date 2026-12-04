@@ -38,9 +38,9 @@ title: C. Người bên cạnh [KPSWAP]
 
 <a href="../GiaiBai.html" class="back-btn">← Quay lại </a>
 
-# C. Người bên cạnh [KPSWAP]
+# [KPSWAP] Người bên cạnh
 
-Có $n$ người (đánh số $1, 2, \dots, n$) đứng thành vòng tròn theo chiều ngược chiều kim đồng hồ, mặt hướng vào tâm vòng tròn. Vị trí ban đầu của người số $1$ gọi là **vị trí xuất phát**.
+Có $n$ người (đánh số $1, 2, \dots, n$) đứng thành vòng tròn theo chiều ngược chiều kim đồng hồ, hướng vào tâm vòng tròn. Vị trí ban đầu của người số $1$ gọi là **vị trí xuất phát**.
 
 Họ thực hiện $k$ lượt di chuyển: ở lượt $i$, người đang đứng tại vị trí xuất phát sẽ đổi chỗ với người đứng ngay bên phải mình liên tiếp $p_i$ lần (với $p_i$ là số nguyên tố thứ $i$).
 
