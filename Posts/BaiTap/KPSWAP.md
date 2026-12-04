@@ -46,10 +46,10 @@ Họ thực hiện $k$ lượt di chuyển: ở lượt $i$, người đang đ�
 
 **Yêu cầu:** Xác định số hiệu của người đứng bên phải và người đứng bên trái người $t$ sau khi kết thúc $k$ lượt di chuyển.
 
-### INPUT
+#### Input
 * **Dòng 1:** Ba số nguyên $n, k, t$ ($3 \le n \le 5 \times 10^6$, $1 \le k \le 5 \times 10^5$, $1 \le t \le n$).
 
-### OUTPUT
+#### Ouput
 * **Dòng 1:** Hai số nguyên lần lượt là người bên phải và người bên trái của người $t$.
 
 ### Ví dụ
