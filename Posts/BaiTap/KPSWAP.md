@@ -325,71 +325,71 @@ Ta cần tìm quy luật dịch chuyển của một lượt thay vì đổi ch�
 ### 4. Code mẫu C++ (Full điểm)
 
 ```cpp
-//Made by: orain - CHV BD - Viet Nam 
+//Made by: orain - CHV BD - Viet Nam
 #include <bits/stdc++.h>
 using namespace std;
 
-const int MAXPRIME = 7368787; 
+const int MAXPRIME = 7368787;
 int n, k, t;
-bool is_prime[MAXPRIME + 1]; 
-vector <int> list_prime; 
+bool is_prime[MAXPRIME + 1];
+vector <int> list_prime;
 
 void sieve(){
-	for(int i = 2; i <= MAXPRIME; i++){
-		is_prime[i] = 1; 
-	}
-	for(int i = 2; i * i <= MAXPRIME; i++){
-		if(is_prime[i]){
-			for(int j = i * i; j <= MAXPRIME; j += i){
-				is_prime[j] = 0; 
-			}
-		}
-	}
-	for(int i = 2; i <= MAXPRIME; i++){
-		if(is_prime[i]){
-			list_prime.push_back(i); 
-		}
-	}
+    for(int i = 2; i <= MAXPRIME; i++){
+        is_prime[i] = 1;
+    }
+    for(int i = 2; i * i <= MAXPRIME; i++){
+        if(is_prime[i]){
+            for(int j = i * i; j <= MAXPRIME; j += i){
+                is_prime[j] = 0;
+            }
+        }
+    }
+    for(int i = 2; i <= MAXPRIME; i++){
+        if(is_prime[i]){
+            list_prime.push_back(i);
+        }
+    }
 }
 
 int f(int x, int p){
-	if(x == 0) return p % n; 
-	int r = p % n, q = p / n; 
-	int y = 1 + (((x - 1 - q) % (n - 1) + (n - 1)) % (n - 1)); 
-	if(y <= r) y--; 
-	return y; 
+    if(x == 0) return p % n;
+    int r = p % n, q = p / n;
+    int y = 1 + (((x - 1 - q) % (n - 1) + (n - 1)) % (n - 1));
+    if(y <= r) y--;
+    return y;
 }
 
 int rev_f(int x, int p){
-	int r = p % n, q = p / n, z = 0; 
-	if(x < r) z = x + 1; 
-	else if(x == r) z = 0; 
-	else if(x > r) z = x; 
-	int y = 0; 
-	if(z > 0) y = 1 + ((z - 1 + q) % (n - 1)); 
-	return y; 
+    int r = p % n, q = p / n, z = 0;
+    if(x < r) z = x + 1;
+    else if(x == r) z = 0;
+    else if(x > r) z = x;
+    int y = 0;
+    if(z > 0) y = 1 + ((z - 1 + q) % (n - 1));
+    return y;
 }
 
 void solve(){
-	cin >> n >> k >> t; 
-	sieve(); 
-	t--; 
-	for(int i = 0; i < k; i++){
-		int p = list_prime[i]; 
-		t = f(t, p); 
-	}
-	int left = (t - 1 + n) % n; 
-	int right = (t + 1) % n; 
-	for(int i = k - 1; i >= 0; i--){
-		int p = list_prime[i]; 
-		left = rev_f(left, p); 
-		right = rev_f(right, p); 
-	}
-	cout << right + 1 << ' ' << left + 1 << '\n';
+    cin >> n >> k >> t;
+    sieve();
+    t--;
+    for(int i = 0; i < k; i++){
+        int p = list_prime[i];
+        t = f(t, p);
+    }
+    int left = (t - 1 + n) % n;
+    int right = (t + 1) % n;
+    for(int i = k - 1; i >= 0; i--){
+        int p = list_prime[i];
+        left = rev_f(left, p);
+        right = rev_f(right, p);
+    }
+    cout << right + 1 << ' ' << left + 1 << '\n';
 }
 
 int main(){
-    solve(); 
-    return 0; 
+    solve();
+    return 0;
 }
 ```
