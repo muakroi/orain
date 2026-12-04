@@ -322,7 +322,7 @@ Ta cần tìm quy luật dịch chuyển của một lượt thay vì đổi ch�
   * Trong C++, thư viện mở rộng `__gnu_cxx::rope<int>` hỗ trợ xóa và chèn tại vị trí bất kỳ trong thời gian $O(\log n)$.
   * **Độ phức tạp:** $O(P \log \log P + k \log n)$ (với $P \approx 7.4 \times 10^6$ là giới hạn sàng nguyên tố), chạy dưới $0.4\text{s}$.
 
-### 4. Code mẫu C++ (Full điểm)
+### 4. Code mẫu C++
 
 ```cpp
 //Made by: orain - CHV BD - Viet Nam
