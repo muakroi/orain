@@ -74,7 +74,7 @@ Họ thực hiện $k$ lượt di chuyển: ở lượt $i$, người đang đ�
 
 ### Minh họa
 
-* **Lượt 1:** người $1$ đổi chỗ $p_1 = 2$ lần
+* **Lượt 1:** Người $1$ đổi chỗ $p_1 = 2$ lần
 
 <div class="diagram-box">
   <svg width="470" height="130" viewBox="0 0 470 130" style="max-width: none;" xmlns="http://www.w3.org/2000/svg" font-family="Consolas, monospace" font-size="14" font-weight="bold">
@@ -122,7 +122,7 @@ Họ thực hiện $k$ lượt di chuyển: ở lượt $i$, người đang đ�
   </svg>
 </div>
 
-* **Lượt 2:** người $2$ đổi chỗ $p_2 = 3$ lần
+* **Lượt 2:** Người $2$ đổi chỗ $p_2 = 3$ lần
 
 <div class="diagram-box">
   <svg width="630" height="130" viewBox="0 0 630 130" style="max-width: none;" xmlns="http://www.w3.org/2000/svg" font-family="Consolas, monospace" font-size="14" font-weight="bold">
@@ -185,7 +185,7 @@ Họ thực hiện $k$ lượt di chuyển: ở lượt $i$, người đang đ�
   </svg>
 </div>
 
-* **Lượt 3:** người $3$ đổi chỗ $p_3 = 5$ lần
+* **Lượt 3:** Người $3$ đổi chỗ $p_3 = 5$ lần
 
 <div class="diagram-box">
   <svg width="950" height="130" viewBox="0 0 950 130" style="max-width: none;" xmlns="http://www.w3.org/2000/svg" font-family="Consolas, monospace" font-size="14" font-weight="bold">
@@ -279,7 +279,7 @@ Họ thực hiện $k$ lượt di chuyển: ở lượt $i$, người đang đ�
 </div>
 
 <div class="diagram-caption" style="text-align: center; margin-top: -6px; margin-bottom: 16px;">
-  Ô vuông xanh dương là vị trí xuất phát; vòng tròn xanh lá là người đang thực hiện lượt đổi chỗ.
+  Ô vuông xanh dương là vị trí xuất phát. Vòng tròn xanh lá là người đang thực hiện lượt đổi chỗ.
 </div>
 
 Kết thúc $3$ lượt, đứng bên phải người $1$ là **$3$** và bên trái là **$5$**.
