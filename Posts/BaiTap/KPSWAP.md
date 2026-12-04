@@ -72,7 +72,8 @@ Họ thực hiện $k$ lượt di chuyển: ở lượt $i$, người đang đ�
   </div>
 </div>
 
-#### Minh họa Lượt 1 (người $1$ đổi chỗ $p_1 = 2$ lần):
+#### Minh họa
+* **Lượt 1 (người $1$ đổi chỗ $p_1 = 2$ lần):
 
 <div class="diagram-box">
   <svg width="470" height="130" viewBox="0 0 470 130" xmlns="http://www.w3.org/2000/svg" font-family="Consolas, monospace" font-size="14" font-weight="bold">
