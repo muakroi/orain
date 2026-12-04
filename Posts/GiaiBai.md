@@ -18,7 +18,7 @@ title: Giải bài
   }
 </style>
 
-<a href="../BaiViet.html" class="back-btn">← Quay lại </a>
+<a href="BaiViet.html" class="back-btn">← Quay lại </a>
 
 # 🧩 Giải Bài Tập
 
