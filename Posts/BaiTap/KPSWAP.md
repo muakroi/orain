@@ -326,9 +326,10 @@ $$F(x, p)$$
 
 Đặt: 
 
-$$r = p mod n$$
+$$r = p \bmod n$$
 
 Người ở vị trí $0$ sẽ di chuyển tới vị trí:
+
 $$F(0, p) = r$$
 
 
