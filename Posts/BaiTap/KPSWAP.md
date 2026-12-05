@@ -1,6 +1,12 @@
 ---
 layout: default
-title: KPSWAP
+title: KPSWAP - Người bên cạnh
+prob_id: KPSWAP
+prob_name: Người bên cạnh
+time: 1.0s
+memory: 256MB
+difficulty: Khá
+tags: [Số học, Mô phỏng, Quy hoạch động, Tìm kiếm nhị phân, Cấu trúc dữ liệu]
 ---
 
 <style>
@@ -38,33 +44,7 @@ title: KPSWAP
 
 <a href="../GiaiBai.html" class="back-btn">← Quay lại </a>
 
-<div class="prob-banner">
-  <div class="prob-top-row">
-    <h1 class="prob-main-title">
-      <span class="prob-id">KPSWAP</span>
-      <span class="prob-sep">—</span>
-      <span class="prob-name">Người bên cạnh</span>
-    </h1>
-
-    <div class="banner-topic-group">
-      <div class="banner-topic-drawer">
-        <span class="banner-topic-chip">Số học</span>
-        <span class="banner-topic-chip">Mô phỏng</span>
-      </div>
-
-      <button type="button" class="banner-topic-btn" onclick="toggleBannerTopics(this)">
-        <span class="banner-topic-arrow">◂</span>
-        <span>🏷️ Dạng bài</span>
-      </button>
-    </div>
-  </div>
-
-  <div class="prob-meta-bar">
-    <span class="prob-pill pill-time">⏱ Thời gian: <b>1.0s</b></span>
-    <span class="prob-pill pill-mem">💾 Bộ nhớ: <b>256MB</b></span>
-    <span class="prob-pill pill-diff">⚡ Độ khó: <b>Khá</b></span>
-  </div>
-</div>
+{% include prob-header.html %}
 
 Có $n$ người (đánh số $1, 2, \dots, n$) đứng thành vòng tròn theo chiều ngược chiều kim đồng hồ, hướng vào tâm vòng tròn. Vị trí ban đầu của người số $1$ gọi là **vị trí xuất phát**.
 
