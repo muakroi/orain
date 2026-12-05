@@ -223,19 +223,23 @@
       }
 
       /* =========================================================
-         5. KHUNG TIÊU ĐỀ BÀI TẬP (TRANG CHI TIẾT)
+         5. KHUNG TIÊU ĐỀ BÀI TẬP (CĂN GIỮA & NỔI BẬT)
       ========================================================= */
       .prob-banner {
         position: relative;
-        background: linear-gradient(180deg, #161b22 0%, #11161d 100%) !important;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        background: radial-gradient(circle at 50% 0%, rgba(88, 166, 255, 0.15) 0%, #161b22 68%) !important;
         border: 1px solid #30363d !important;
-        border-radius: 10px !important;
-        padding: 20px 24px 18px 24px !important;
-        margin: 16px 0 24px 0 !important;
+        border-radius: 12px !important;
+        padding: 26px 24px 22px 24px !important;
+        margin: 16px 0 14px 0 !important;
         overflow: hidden;
       }
 
-      /* Thanh viền nhấn 1 màu xanh dương ở cạnh trên */
+      /* Thanh viền nhấn 1 màu xanh dương phát sáng nhẹ ở cạnh trên */
       .prob-banner::before {
         content: "";
         position: absolute;
@@ -244,26 +248,19 @@
         right: 0;
         height: 3px;
         background: #58a6ff;
-      }
-
-      /* Hàng trên: Tiêu đề bên trái + Cụm Dạng bài bên phải trên cùng 1 trục ngang */
-      .prob-top-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 20px;
-        min-height: 38px;
+        box-shadow: 0 2px 12px rgba(88, 166, 255, 0.5);
       }
 
       .prob-main-title {
         display: flex;
         flex-wrap: wrap;
-        align-items: baseline;
-        gap: 10px;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
         margin: 0 !important;
         padding: 0 !important;
-        font-size: clamp(1.45rem, 3vw, 1.85rem) !important;
-        line-height: 1.25 !important;
+        font-size: clamp(1.5rem, 3.2vw, 1.95rem) !important;
+        line-height: 1.3 !important;
         border: none !important;
       }
 
@@ -271,7 +268,11 @@
         font-family: Consolas, "Courier New", monospace !important;
         font-weight: 800 !important;
         color: #58a6ff !important;
-        letter-spacing: 0.5px;
+        background-color: rgba(88, 166, 255, 0.12) !important;
+        border: 1px solid rgba(88, 166, 255, 0.35) !important;
+        padding: 2px 12px !important;
+        border-radius: 8px !important;
+        letter-spacing: 0.6px;
       }
 
       .prob-sep {
@@ -280,118 +281,38 @@
       }
 
       .prob-name {
-        font-weight: 700 !important;
+        font-weight: 800 !important;
         color: #ffffff !important;
+        letter-spacing: -0.2px;
       }
 
-      /* Cụm nút Dạng bài và ngăn trượt ngang bên phải */
-      .banner-topic-group {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
+      /* Đường kẻ phân cách mờ hai đầu ở chính giữa */
+      .prob-divider {
+        width: 85%;
+        max-width: 520px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #30363d, transparent);
+        margin: 16px auto !important;
       }
 
-      .banner-topic-btn {
-        display: inline-flex !important;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        min-width: 140px;
-        height: 32px;
-        padding: 0 14px !important;
-        font-size: 0.84rem !important;
-        font-weight: 600 !important;
-        color: #34d399 !important;
-        background-color: rgba(52, 211, 153, 0.12) !important;
-        border: 1px solid rgba(52, 211, 153, 0.35) !important;
-        border-radius: 20px !important;
-        cursor: pointer;
-        user-select: none;
-        transition: all 0.2s ease;
-      }
-
-      .banner-topic-btn:hover {
-        background-color: rgba(52, 211, 153, 0.22) !important;
-        border-color: #34d399 !important;
-      }
-
-      .banner-topic-arrow {
-        display: inline-block;
-        font-size: 0.8rem;
-        transition: transform 0.25s ease;
-      }
-
-      .banner-topic-btn.active .banner-topic-arrow {
-        transform: rotate(180deg);
-      }
-
-      /* Danh sách dạng bài xổ dọc thẳng hàng ngay bên dưới nút */
-      .banner-topic-drawer {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 6px;
-        max-height: 0;
-        opacity: 0;
-        overflow: hidden;
-        margin-top: 0;
-        transform: translateY(-6px);
-        transition: max-height 0.35s ease, opacity 0.25s ease, margin-top 0.25s ease, transform 0.25s ease;
-      }
-
-      .banner-topic-drawer.open {
-        max-height: 350px;
-        opacity: 1;
-        margin-top: 8px;
-        transform: translateY(0);
-      }
-
-      .banner-topic-chip {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-width: 140px;
-        height: 28px;
-        padding: 0 14px !important;
-        font-size: 0.81rem !important;
-        font-weight: 600 !important;
-        color: #a7f3d0 !important;
-        background-color: #0d1117 !important;
-        border: 1px solid rgba(52, 211, 153, 0.4) !important;
-        border-radius: 20px !important;
-        text-align: center;
-      }
-
-      /* Tự xuống hàng gọn trên màn hình điện thoại nhỏ */
-      @media (max-width: 640px) {
-        .prob-top-row {
-          flex-wrap: wrap;
-        }
-        .banner-topic-group {
-          flex: 1 1 100%;
-          margin-top: 6px;
-        }
-      }
-
-      /* Hàng dưới: Thanh thông số Thời gian - Bộ nhớ - Độ khó */
+      /* Thanh thông số Thời gian - Bộ nhớ - Độ khó căn giữa */
       .prob-meta-bar {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 10px;
-        margin-top: 16px !important;
-        padding-top: 14px !important;
-        border-top: 1px solid #21262d !important;
+        justify-content: center;
+        gap: 12px;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
       }
 
       .prob-pill {
         display: inline-flex;
         align-items: center;
-        gap: 5px;
-        font-size: 0.83rem !important;
-        padding: 4px 12px !important;
+        gap: 6px;
+        font-size: 0.85rem !important;
+        padding: 5px 14px !important;
         border-radius: 20px !important;
         font-weight: 500;
       }
@@ -412,6 +333,71 @@
         color: #fbbf24 !important;
         background-color: rgba(251, 191, 36, 0.12) !important;
         border: 1px solid rgba(251, 191, 36, 0.35) !important;
+      }
+
+      /* --- Thanh Dạng bài nằm dưới khung tiêu đề, trải ngang trái -> phải --- */
+      .prob-tags-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 8px;
+        margin: 0 0 24px 0 !important;
+      }
+
+      .banner-topic-btn {
+        display: inline-flex !important;
+        align-items: center;
+        gap: 6px;
+        height: 31px;
+        padding: 0 14px !important;
+        font-size: 0.83rem !important;
+        font-weight: 600 !important;
+        color: #34d399 !important;
+        background-color: rgba(52, 211, 153, 0.12) !important;
+        border: 1px solid rgba(52, 211, 153, 0.35) !important;
+        border-radius: 20px !important;
+        cursor: pointer;
+        user-select: none;
+        transition: all 0.2s ease;
+      }
+
+      .banner-topic-btn:hover {
+        background-color: rgba(52, 211, 153, 0.22) !important;
+        border-color: #34d399 !important;
+      }
+
+      .banner-topic-arrow {
+        display: inline-block;
+        font-size: 0.78rem;
+        transition: transform 0.2s ease;
+      }
+
+      .banner-topic-btn.active .banner-topic-arrow {
+        transform: rotate(90deg);
+      }
+
+      .banner-topic-chip {
+        display: none;
+        align-items: center;
+        height: 31px;
+        padding: 0 13px !important;
+        font-size: 0.82rem !important;
+        font-weight: 600 !important;
+        color: #a7f3d0 !important;
+        background-color: #161b22 !important;
+        border: 1px solid rgba(52, 211, 153, 0.4) !important;
+        border-radius: 20px !important;
+      }
+
+      .prob-tags-bar.open .banner-topic-chip {
+        display: inline-flex;
+        animation: chipSlideRight 0.22s ease forwards;
+      }
+
+      @keyframes chipSlideRight {
+        from { opacity: 0; transform: translateX(-8px); }
+        to   { opacity: 1; transform: translateX(0); }
       }
       
       /* =========================================================
