@@ -82,19 +82,24 @@
       /* =========================================================
          3. CARD TỔNG QUÁT & TAG GHI CHÚ
       ========================================================= */
-      .card, div[class*="card"], div[class*="item"], div[class*="box"] {
+      .card,
+      div[class*="card"]:not([class*="grid"]):not([class*="list"]):not([class*="wrapper"]):not([class*="container"]):not([class$="cards"]),
+      div[class*="item"],
+      div[class*="box"] {
         background-color: #161b22 !important;
         border-radius: 8px !important;
         border: 1px solid #30363d !important;
         padding: 20px !important;
       }
 
-      /* Hiệu ứng nhích nhẹ, sáng viền và đổ bóng khi rê chuột vào thẻ */
-      div.card, div[class*="card"] {
+      /* Hiệu ứng nhích nhẹ, sáng viền và đổ bóng khi rê chuột vào từng thẻ */
+      .card,
+      div[class*="card"]:not([class*="grid"]):not([class*="list"]):not([class*="wrapper"]):not([class*="container"]):not([class$="cards"]) {
         transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
       }
 
-      div.card:hover, div[class*="card"]:hover {
+      .card:hover,
+      div[class*="card"]:not([class*="grid"]):not([class*="list"]):not([class*="wrapper"]):not([class*="container"]):not([class$="cards"]):hover {
         transform: translateY(-4px) !important;
         border-color: #58a6ff !important;
         box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35) !important;
