@@ -382,6 +382,26 @@ Với:
 
 $$q = \left\lfloor \frac{p}{n} \right\rfloor, \qquad r = p \bmod n$$
 
+#### Tường hợp 1: Người đang ở vị trí 0
+
+$$F(0, p) = r$$ 
+
+#### Trường hợp 2: Người đang ở vị trí khác 0 
+
+Xét ảnh hưởng của q vòng đi trọn vẹn:
+
+$$y = 1 + \bigl((x - 1 - q) \bmod (n - 1)\bigr)$$ 
+
+**Lưu ý:** Cần đảm bảo module không bị âm.  
+Sau đó, xét r lần đổi chỗ còn lại: 
+
+$$
+F(x, p) = \begin{cases}
+y - 1 & y \le r \\
+y & y \gt r
+\end{cases}
+$$
+
 <div class="note-box">
   <span class="note-title">💡 Nhận xét 1: Tính chất chu kỳ trên vòng tròn</span>
   Vì vòng tròn có đúng $n$ người, nếu một người đổi chỗ sang phải liên tiếp $n$ lần thì người đó sẽ đi trọn một vòng và quay về đúng vị trí ban đầu. Do đó, số lần đổi chỗ thực chất ở lượt $i$ chỉ là:
