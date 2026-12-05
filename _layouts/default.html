@@ -1,493 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: "en-US" }}">
-  <!-- Thư viện hỗ trợ hiển thị công thức toán LaTeX (MathJax) -->
-  <script>
-    MathJax = {
-      tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
-        displayMath: [['$$', '$$'], ['\\[', '\\]']]
-      }
-    };
-  </script>
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-
-  <style>
-    /* --- 1. Cài đặt gốc cho toàn trang --- */
-    body, html {
-      background-color: #0d1117 !important; 
-      color: #c9d1d9 !important; 
-    }
-  
-    /* --- 2. XÓA SẠCH KHUNG VIỀN BAO NGOÀI TẤT CẢ --- */
-    /* Nhắm vào các thẻ bọc (container/wrapper) để xóa cái viền to bao quanh 3 card */
-    div, section, article, main, .container, .wrapper, .grid, .row {
-      border: none !important; 
-      outline: none !important;
-      box-shadow: none !important;
-    }
-  
-    /* --- 3. Chỉnh Card: Nền xám đen, bo góc mềm mại --- */
-    .card, div[class*="card"], div[class*="item"], div[class*="box"] {
-      background-color: #161b22 !important; 
-      border-radius: 8px !important;
-      border: 1px solid #30363d !important; /* Trả lại một viền xám cực mỏng của GitHub xịn để tách biệt card, nếu bạn không thích có thể đổi thành "none !important" */
-      padding: 20px !important; /* Tạo khoảng trống cho chữ thở */
-    }
-  
-    /* --- 4. CHỮ TÓM TẮT THUẬT TOÁN SÁNG VÀ RÕ NÉT --- */
-    /* Ép tất cả các đoạn văn (thẻ p) bên trong card phải là màu xám sáng, tắt hiệu ứng mờ */
-    .card p, div[class*="card"] p, .summary, .description {
-      color: #c9d1d9 !important; /* Đổi thành màu xám sáng */
-      font-size: 1.05em !important; /* Cho chữ to lên một chút xíu cho dễ đọc */
-      opacity: 1 !important; /* Tắt hiệu ứng làm mờ chữ của theme cũ */
-      font-weight: 400 !important;
-    }
-  
-    /* --- 5. Tinh chỉnh basis[60] nhỏ gọn --- */
-    code, pre {
-      font-family: Consolas, "Courier New", monospace !important;
-    }
-    p code, li code, table code {
-      font-size: 0.9em !important; 
-      color: #e6edf3 !important;
-      background-color: rgba(110, 118, 129, 0.4) !important; 
-      padding: 2px 5px !important; 
-      border-radius: 6px !important;
-      border: none !important; 
-    }
-  
-    /* --- 6. Nút bấm & Tiêu đề --- */
-    .btn, button, a.btn {
-      background-color: #238636 !important; 
-      color: #ffffff !important;
-      border: none !important;
-    }
-    h1, h2, h3, h4, h5, h6 {
-      color: #ffffff !important; 
-    }
-    
-    /* --- 7. Các tag ghi chú (Số học, Đồ thị) --- */
-    .badge, .tag, span[class*="badge"], span[class*="tag"] {
-      background-color: #0d1117 !important; /* Nền đen tệp với trang */
-      color: #58a6ff !important; /* Chữ xanh dương sáng kiểu GitHub */
-      border: 1px solid #30363d !important; /* Viền mỏng tinh tế */
-      padding: 2px 10px !important;
-      border-radius: 20px !important;
-    }
-  </style>
-
-<style>
-  /* --- Nút Copy tự động cho mọi khung code --- */
-  div.highlighter-rouge,
-  pre:not(.test-data) {
-    position: relative !important;
-  }
-
-  pre, code {
-    tab-size: 4;
-    -moz-tab-size: 4;
-  }
-
-  .code-copy-btn {
-    position: absolute;
-    top: 10px;
-    right: 12px;
-    z-index: 10;
-    background-color: #21262d !important;
-    color: #c9d1d9 !important;
-    border: 1px solid #30363d !important;
-    border-radius: 5px !important;
-    padding: 4px 10px !important;
-    font-size: 0.8rem !important;
-    font-weight: 600;
-    cursor: pointer;
-    opacity: 0.85;
-    transition: all 0.15s ease;
-  }
-
-  .code-copy-btn:hover {
-    opacity: 1;
-    background-color: #30363d !important;
-    color: #ffffff !important;
-  }
-
-  .code-copy-btn.copied {
-    opacity: 1;
-    background-color: rgba(63, 185, 80, 0.15) !important;
-    color: #3fb950 !important;
-    border-color: #3fb950 !important;
-  }
-</style>
-
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    // Tự động tìm mọi khung code trên trang (bỏ qua khung INPUT/OUTPUT đã có nút riêng)
-    const codeBlocks = document.querySelectorAll('pre:not(.test-data)');
-
-    codeBlocks.forEach((pre) => {
-      const container = pre.closest('.highlighter-rouge') || pre;
-      if (container.querySelector('.code-copy-btn')) return;
-
-      const btn = document.createElement('button');
-      btn.className = 'code-copy-btn';
-      btn.type = 'button';
-      btn.innerText = 'Copy';
-
-      btn.addEventListener('click', () => {
-        const codeTarget = pre.querySelector('.rouge-code pre') || pre.querySelector('code') || pre;
-        const cleanCode = codeTarget.innerText.replace(/\n$/, '');
-
-        navigator.clipboard.writeText(cleanCode).then(() => {
-          btn.innerText = '✓ Đã copy';
-          btn.classList.add('copied');
-          setTimeout(() => {
-            btn.innerText = 'Copy';
-            btn.classList.remove('copied');
-          }, 1500);
-        });
-      });
-
-      container.appendChild(btn);
-    });
-  });
-</script>
-  
-<style>
-  /* --- Khung Ví dụ INPUT / OUTPUT trải ngang toàn trang --- */
-  .test-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr; /* Chia đôi đều 2 cột 50% - 50% */
-    gap: 14px;
-    width: 100%;
-    margin: 14px 0 20px 0;
-  }
-
-  /* Tự xếp dọc thành 1 cột nếu xem trên màn hình điện thoại nhỏ */
-  @media (max-width: 600px) {
-    .test-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .test-box {
-    background-color: #161b22 !important;
-    border: 1px solid #30363d !important;
-    border-radius: 8px !important;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .test-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: #1f242c !important;
-    border-bottom: 1px solid #30363d !important;
-    padding: 8px 14px;
-    font-size: 0.85rem;
-    font-weight: bold;
-    color: #8b949e;
-    letter-spacing: 0.5px;
-  }
-
-  .copy-btn {
-    background-color: #21262d !important;
-    color: #c9d1d9 !important;
-    border: 1px solid #30363d !important;
-    border-radius: 5px !important;
-    padding: 3px 10px !important;
-    font-size: 0.8rem !important;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-
-  .copy-btn:hover {
-    background-color: #30363d !important;
-    color: #ffffff !important;
-  }
-
-  .copy-btn.copied {
-    background-color: rgba(63, 185, 80, 0.15) !important;
-    color: #3fb950 !important;
-    border-color: #3fb950 !important;
-  }
-
-  .test-data {
-    margin: 0 !important;
-    padding: 12px 14px !important;
-    background: transparent !important;
-    color: #e6edf3 !important;
-    font-family: Consolas, "Courier New", monospace !important;
-    font-size: 0.95rem !important;
-    line-height: 1.5 !important;
-    overflow-x: auto;
-  }
-</style>
-
-<script>
-  function copyTest(btn) {
-    const box = btn.closest('.test-box');
-    const rawText = box.querySelector('.test-data').innerText;
-    // Loại bỏ dòng trống thừa ở đầu/cuối nhưng giữ nguyên định dạng nhiều dòng bên trong
-    const cleanText = rawText.replace(/^\n+|\n+$/g, '');
-
-    navigator.clipboard.writeText(cleanText).then(() => {
-      const original = btn.innerText;
-      btn.innerText = '✓ Đã copy';
-      btn.classList.add('copied');
-      setTimeout(() => {
-        btn.innerText = original;
-        btn.classList.remove('copied');
-      }, 1500);
-    });
-  }
-</script>
-
-<style>
-  /* --- Khung tiêu đề bài tập hiện đại --- */
-  .prob-banner {
-    position: relative;
-    background: linear-gradient(180deg, #161b22 0%, #11161d 100%) !important;
-    border: 1px solid #30363d !important;
-    border-radius: 10px !important;
-    padding: 22px 24px 18px 24px !important;
-    margin: 16px 0 24px 0 !important;
-    overflow: hidden;
-  }
-
-  .prob-banner::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, #3fb950, #58a6ff, #bc8cff);
-  }
-
-  .prob-main-title {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 10px;
-    margin: 0 !important;
-    padding: 0 !important;
-    font-size: clamp(1.5rem, 3vw, 1.9rem) !important;
-    line-height: 1.3 !important;
-    border: none !important;
-  }
-
-  .prob-id {
-    font-family: Consolas, "Courier New", monospace !important;
-    font-weight: 800 !important;
-    color: #58a6ff !important;
-    letter-spacing: 0.5px;
-  }
-
-  .prob-sep {
-    color: #484f58 !important;
-    font-weight: 400 !important;
-  }
-
-  .prob-name {
-    font-weight: 700 !important;
-    color: #ffffff !important;
-  }
-
-  /* Thanh thông số bên dưới */
-  .prob-meta-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-    margin-top: 16px !important;
-    padding-top: 14px !important;
-    border-top: 1px solid #21262d !important;
-  }
-
-  .prob-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 0.83rem !important;
-    padding: 4px 12px !important;
-    border-radius: 20px !important;
-    font-weight: 500;
-  }
-
-  .pill-time {
-    color: #38bdf8 !important;
-    background-color: rgba(56, 189, 248, 0.12) !important;
-    border: 1px solid rgba(56, 189, 248, 0.35) !important;
-  }
-
-  .pill-mem {
-    color: #c084fc !important;
-    background-color: rgba(192, 132, 252, 0.12) !important;
-    border: 1px solid rgba(192, 132, 252, 0.35) !important;
-  }
-
-  .pill-diff {
-    color: #fbbf24 !important;
-    background-color: rgba(251, 191, 36, 0.12) !important;
-    border: 1px solid rgba(251, 191, 36, 0.35) !important;
-  }
-
-  /* --- Nút sổ xuống / đóng lại cho Dạng bài --- */
-  .prob-topic-spoiler {
-    display: inline-block;
-  }
-
-  .prob-topic-btn {
-    display: inline-flex !important;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.83rem !important;
-    font-weight: 600 !important;
-    color: #34d399 !important;
-    background-color: rgba(52, 211, 153, 0.12) !important;
-    border: 1px solid rgba(52, 211, 153, 0.35) !important;
-    padding: 4px 12px !important;
-    border-radius: 20px !important;
-    cursor: pointer;
-    user-select: none;
-    list-style: none;
-    transition: all 0.2s ease;
-  }
-
-  .prob-topic-btn::-webkit-details-marker {
-    display: none;
-  }
-
-  .prob-topic-btn:hover {
-    background-color: rgba(52, 211, 153, 0.22) !important;
-    border-color: #34d399 !important;
-  }
-
-  .topic-arrow {
-    display: inline-block;
-    font-size: 0.75rem;
-    transition: transform 0.2s ease;
-  }
-
-  .prob-topic-spoiler[open] .topic-arrow {
-    transform: rotate(90deg);
-  }
-
-  .prob-topic-list {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-    margin-left: 6px;
-    vertical-align: middle;
-    animation: topicReveal 0.2s ease;
-  }
-
-  .prob-topic-chip {
-    font-size: 0.8rem !important;
-    font-weight: 600 !important;
-    color: #a7f3d0 !important;
-    background-color: #0d1117 !important;
-    border: 1px solid rgba(52, 211, 153, 0.4) !important;
-    padding: 3px 10px !important;
-    border-radius: 14px !important;
-  }
-
-  @keyframes topicReveal {
-    from { opacity: 0; transform: translateX(-6px); }
-    to   { opacity: 1; transform: translateX(0); }
-  }
-</style>
-
-<style>
-  /* --- Khung chứa cụm bên phải của từng bài trong danh sách --- */
-  .prob-row-right {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-left: auto;
-    flex-shrink: 0;
-  }
-
-  /* Ngăn chứa tag trượt từ phải sang trái */
-  .tags-drawer {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    max-width: 0;
-    opacity: 0;
-    overflow: hidden;
-    white-space: nowrap;
-    transform: translateX(12px);
-    transition: max-width 0.35s ease, opacity 0.25s ease, transform 0.25s ease;
-  }
-
-  .tags-drawer.open {
-    max-width: 450px;
-    opacity: 1;
-    transform: translateX(0);
-  }
-
-  /* Nút bấm đóng/mở dạng bài */
-  .tags-toggle-btn {
-    display: inline-flex !important;
-    align-items: center;
-    gap: 5px;
-    background-color: rgba(88, 166, 255, 0.1) !important;
-    color: #58a6ff !important;
-    border: 1px solid rgba(88, 166, 255, 0.35) !important;
-    border-radius: 20px !important;
-    padding: 3px 11px !important;
-    font-size: 0.82rem !important;
-    font-weight: 600 !important;
-    cursor: pointer;
-    user-select: none;
-    transition: all 0.2s ease;
-  }
-
-  .tags-toggle-btn:hover {
-    background-color: rgba(88, 166, 255, 0.2) !important;
-    border-color: #58a6ff !important;
-  }
-
-  .tags-toggle-arrow {
-    display: inline-block;
-    font-size: 0.75rem;
-    transition: transform 0.25s ease;
-  }
-
-  /* Khi mở ra, mũi tên ◂ xoay thành ▸ để báo hiệu bấm lần nữa sẽ thu gọn về bên phải */
-  .tags-toggle-btn.active .tags-toggle-arrow {
-    transform: rotate(180deg);
-  }
-
-  /* Tự xuống hàng gọn gàng nếu xem trên màn hình điện thoại nhỏ */
-  @media (max-width: 600px) {
-    .prob-row-right {
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-    .tags-drawer.open {
-      white-space: normal;
-    }
-  }
-</style>
-
-<script>
-  function toggleCardTags(e, btn) {
-    // Chặn hành vi mở link bài tập của thẻ <a> bao ngoài khi bấm vào nút tag
-    e.preventDefault();
-    e.stopPropagation();
-
-    const drawer = btn.previousElementSibling;
-    drawer.classList.toggle('open');
-    btn.classList.toggle('active');
-  }
-</script>
-  
+<html lang="{{ site.lang | default: "vi" }}">
   <head>
     <meta charset="UTF-8">
     <title>{{ page.title | default: site.title }} | {{ site.description }}</title>
@@ -495,60 +7,552 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#157878">
     <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
+
+    <!-- Thư viện hiển thị công thức toán LaTeX (MathJax v3) -->
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']]
+        }
+      };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
     <style>
-    /* CSS cho thanh Menu nằm ở dưới */
-    /* --- Thanh Menu căn giữa dùng Flexbox --- */
-      .nav-menu { 
+      /* =========================================================
+         1. CÀI ĐẶT GỐC & XÓA VIỀN THỪA CỦA THEME MẶC ĐỊNH
+      ========================================================= */
+      body, html {
+        background-color: #0d1117 !important;
+        color: #c9d1d9 !important;
+      }
+
+      div, section, article, main, .container, .wrapper, .grid, .row {
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+      }
+
+      h1, h2, h3, h4, h5, h6 {
+        color: #ffffff !important;
+      }
+
+      .btn, button, a.btn {
+        background-color: #238636 !important;
+        color: #ffffff !important;
+        border: none !important;
+      }
+
+      /* =========================================================
+         2. THANH MENU ĐIỀU HƯỚNG (HEADER)
+      ========================================================= */
+      .nav-menu {
         margin-top: 25px;
-        padding: 10px 0; 
-        display: flex;                  /* Dùng flexbox giúp căn chỉnh pixel-perfect */
-        justify-content: center;        /* Căn toàn bộ menu ra chính giữa */
+        padding: 10px 0;
+        display: flex;
+        justify-content: center;
         align-items: center;
-        gap: 12px;                      /* Khoảng cách ĐỀU NHAU 100% giữa các nút */
+        gap: 12px;
         background: rgba(0, 0, 0, 0.15);
         border-radius: 6px;
       }
-    
-      /* --- Định dạng từng nút bấm bằng nhau --- */
-      .nav-menu a { 
-        color: white; 
-        text-decoration: none; 
-        width: 110px;                   /* Ép cả 3 nút rộng ĐÚNG 110px bằng nhau */
-        padding: 8px 0;                 /* Chiều cao chuẩn đều cho cả 3 nút */
-        text-align: center;             /* Căn chữ nằm chính giữa từng khung */
-        font-weight: bold; 
+
+      .nav-menu a {
+        color: white;
+        text-decoration: none;
+        width: 110px;
+        padding: 8px 0;
+        text-align: center;
+        font-weight: bold;
         border-radius: 6px;
         transition: all 0.2s ease;
         display: inline-block;
       }
-    
-      /* --- Nút đang active (đang ở trang đó) --- */
-      .nav-menu a.active { 
-        background: rgba(255, 255, 255, 0.25) !important; 
+
+      .nav-menu a.active {
+        background: rgba(255, 255, 255, 0.25) !important;
         box-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
       }
-    
-      /* --- Hiệu ứng rê chuột --- */
-      .nav-menu a:hover:not(.active) { 
-        background: rgba(255, 255, 255, 0.12); 
+
+      .nav-menu a:hover:not(.active) {
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      /* =========================================================
+         3. CARD TỔNG QUÁT & TAG GHI CHÚ
+      ========================================================= */
+      .card, div[class*="card"], div[class*="item"], div[class*="box"] {
+        background-color: #161b22 !important;
+        border-radius: 8px !important;
+        border: 1px solid #30363d !important;
+        padding: 20px !important;
+      }
+
+      .card p, div[class*="card"] p, .summary, .description {
+        color: #c9d1d9 !important;
+        font-size: 1.05em !important;
+        opacity: 1 !important;
+        font-weight: 400 !important;
+      }
+
+      .badge, .tag {
+        background-color: #0d1117 !important;
+        color: #58a6ff !important;
+        border: 1px solid #30363d !important;
+        padding: 2px 10px !important;
+        border-radius: 20px !important;
+        font-size: 0.82rem !important;
+      }
+
+      /* =========================================================
+         4. DANH SÁCH BÀI TẬP (GiaiBai.md) & NGĂN TRƯỢT DẠNG BÀI
+      ========================================================= */
+      a.problem-card, .problem-card {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background-color: #161b22 !important;
+        border: 1px solid #30363d !important;
+        border-radius: 8px !important;
+        padding: 16px 20px !important;
+        margin-bottom: 12px !important;
+        text-decoration: none !important;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+      }
+
+      a.problem-card:hover, .problem-card:hover {
+        border-color: #58a6ff !important;
+        background-color: #1c2128 !important;
+      }
+
+      .prob-row-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-left: auto;
+        flex-shrink: 0;
+      }
+
+      .tags-drawer {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        max-width: 0;
+        opacity: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        transform: translateX(12px);
+        transition: max-width 0.35s ease, opacity 0.25s ease, transform 0.25s ease;
+      }
+
+      .tags-drawer.open {
+        max-width: 450px;
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .tags-toggle-btn {
+        display: inline-flex !important;
+        align-items: center;
+        gap: 5px;
+        background-color: rgba(88, 166, 255, 0.1) !important;
+        color: #58a6ff !important;
+        border: 1px solid rgba(88, 166, 255, 0.35) !important;
+        border-radius: 20px !important;
+        padding: 3px 11px !important;
+        font-size: 0.82rem !important;
+        font-weight: 600 !important;
+        cursor: pointer;
+        user-select: none;
+        transition: all 0.2s ease;
+      }
+
+      .tags-toggle-btn:hover {
+        background-color: rgba(88, 166, 255, 0.2) !important;
+        border-color: #58a6ff !important;
+      }
+
+      span.drawer-arrow, span.tags-toggle-arrow {
+        display: inline-block;
+        background: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+        color: inherit !important;
+        font-size: 0.75rem;
+        transition: transform 0.25s ease;
+      }
+
+      .tags-toggle-btn.active .drawer-arrow,
+      .tags-toggle-btn.active .tags-toggle-arrow {
+        transform: rotate(180deg);
+      }
+
+      @media (max-width: 600px) {
+        .prob-row-right {
+          flex-wrap: wrap;
+          justify-content: flex-end;
+        }
+        .tags-drawer.open {
+          white-space: normal;
+        }
+      }
+
+      /* =========================================================
+         5. KHUNG TIÊU ĐỀ BÀI TẬP (TRANG CHI TIẾT)
+      ========================================================= */
+      .prob-banner {
+        position: relative;
+        background: linear-gradient(180deg, #161b22 0%, #11161d 100%) !important;
+        border: 1px solid #30363d !important;
+        border-radius: 10px !important;
+        padding: 22px 24px 18px 24px !important;
+        margin: 16px 0 24px 0 !important;
+        overflow: hidden;
+      }
+
+      .prob-banner::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #3fb950, #58a6ff, #bc8cff);
+      }
+
+      .prob-main-title {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 10px;
+        margin: 0 !important;
+        padding: 0 !important;
+        font-size: clamp(1.5rem, 3vw, 1.9rem) !important;
+        line-height: 1.3 !important;
+        border: none !important;
+      }
+
+      .prob-id {
+        font-family: Consolas, "Courier New", monospace !important;
+        font-weight: 800 !important;
+        color: #58a6ff !important;
+        letter-spacing: 0.5px;
+      }
+
+      .prob-sep {
+        color: #484f58 !important;
+        font-weight: 400 !important;
+      }
+
+      .prob-name {
+        font-weight: 700 !important;
+        color: #ffffff !important;
+      }
+
+      .prob-meta-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-top: 16px !important;
+        padding-top: 14px !important;
+        border-top: 1px solid #21262d !important;
+      }
+
+      .prob-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.83rem !important;
+        padding: 4px 12px !important;
+        border-radius: 20px !important;
+        font-weight: 500;
+      }
+
+      .pill-time {
+        color: #38bdf8 !important;
+        background-color: rgba(56, 189, 248, 0.12) !important;
+        border: 1px solid rgba(56, 189, 248, 0.35) !important;
+      }
+
+      .pill-mem {
+        color: #c084fc !important;
+        background-color: rgba(192, 132, 252, 0.12) !important;
+        border: 1px solid rgba(192, 132, 252, 0.35) !important;
+      }
+
+      .pill-diff {
+        color: #fbbf24 !important;
+        background-color: rgba(251, 191, 36, 0.12) !important;
+        border: 1px solid rgba(251, 191, 36, 0.35) !important;
+      }
+
+      .prob-topic-spoiler {
+        display: inline-block;
+      }
+
+      .prob-topic-btn {
+        display: inline-flex !important;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.83rem !important;
+        font-weight: 600 !important;
+        color: #34d399 !important;
+        background-color: rgba(52, 211, 153, 0.12) !important;
+        border: 1px solid rgba(52, 211, 153, 0.35) !important;
+        padding: 4px 12px !important;
+        border-radius: 20px !important;
+        cursor: pointer;
+        user-select: none;
+        list-style: none;
+        transition: all 0.2s ease;
+      }
+
+      .prob-topic-btn::-webkit-details-marker {
+        display: none;
+      }
+
+      .prob-topic-btn:hover {
+        background-color: rgba(52, 211, 153, 0.22) !important;
+        border-color: #34d399 !important;
+      }
+
+      .topic-arrow {
+        display: inline-block;
+        font-size: 0.75rem;
+        transition: transform 0.2s ease;
+      }
+
+      .prob-topic-spoiler[open] .topic-arrow {
+        transform: rotate(90deg);
+      }
+
+      .prob-topic-list {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        margin-left: 6px;
+        vertical-align: middle;
+        animation: topicReveal 0.2s ease;
+      }
+
+      .prob-topic-chip {
+        font-size: 0.8rem !important;
+        font-weight: 600 !important;
+        color: #a7f3d0 !important;
+        background-color: #0d1117 !important;
+        border: 1px solid rgba(52, 211, 153, 0.4) !important;
+        padding: 3px 10px !important;
+        border-radius: 14px !important;
+      }
+
+      @keyframes topicReveal {
+        from { opacity: 0; transform: translateX(-6px); }
+        to   { opacity: 1; transform: translateX(0); }
+      }
+
+      /* =========================================================
+         6. KHUNG VÍ DỤ INPUT / OUTPUT
+      ========================================================= */
+      .test-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        width: 100%;
+        margin: 14px 0 20px 0;
+      }
+
+      @media (max-width: 600px) {
+        .test-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .test-box {
+        background-color: #161b22 !important;
+        border: 1px solid #30363d !important;
+        border-radius: 8px !important;
+        padding: 0 !important; /* Gỡ padding 20px từ quy tắc div[class*="box"] */
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .test-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #1f242c !important;
+        border-bottom: 1px solid #30363d !important;
+        padding: 8px 14px;
+        font-size: 0.85rem;
+        font-weight: bold;
+        color: #8b949e;
+        letter-spacing: 0.5px;
+      }
+
+      .copy-btn {
+        background-color: #21262d !important;
+        color: #c9d1d9 !important;
+        border: 1px solid #30363d !important;
+        border-radius: 5px !important;
+        padding: 3px 10px !important;
+        font-size: 0.8rem !important;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+
+      .copy-btn:hover {
+        background-color: #30363d !important;
+        color: #ffffff !important;
+      }
+
+      .copy-btn.copied {
+        background-color: rgba(63, 185, 80, 0.15) !important;
+        color: #3fb950 !important;
+        border-color: #3fb950 !important;
+      }
+
+      .test-data {
+        margin: 0 !important;
+        padding: 12px 14px !important;
+        background: transparent !important;
+        color: #e6edf3 !important;
+        font-family: Consolas, "Courier New", monospace !important;
+        font-size: 0.95rem !important;
+        line-height: 1.5 !important;
+        overflow-x: auto;
+      }
+
+      /* =========================================================
+         7. KHUNG CODE & NÚT COPY TỰ ĐỘNG
+      ========================================================= */
+      code, pre {
+        font-family: Consolas, "Courier New", monospace !important;
+        tab-size: 4;
+        -moz-tab-size: 4;
+      }
+
+      p code, li code, table code {
+        font-size: 0.9em !important;
+        color: #e6edf3 !important;
+        background-color: rgba(110, 118, 129, 0.4) !important;
+        padding: 2px 5px !important;
+        border-radius: 6px !important;
+        border: none !important;
+      }
+
+      div.highlighter-rouge,
+      pre:not(.test-data) {
+        position: relative !important;
+      }
+
+      .code-copy-btn {
+        position: absolute;
+        top: 10px;
+        right: 12px;
+        z-index: 10;
+        background-color: #21262d !important;
+        color: #c9d1d9 !important;
+        border: 1px solid #30363d !important;
+        border-radius: 5px !important;
+        padding: 4px 10px !important;
+        font-size: 0.8rem !important;
+        font-weight: 600;
+        cursor: pointer;
+        opacity: 0.85;
+        transition: all 0.15s ease;
+      }
+
+      .code-copy-btn:hover {
+        opacity: 1;
+        background-color: #30363d !important;
+        color: #ffffff !important;
+      }
+
+      .code-copy-btn.copied {
+        opacity: 1;
+        background-color: rgba(63, 185, 80, 0.15) !important;
+        color: #3fb950 !important;
+        border-color: #3fb950 !important;
       }
     </style>
+
+    <script>
+      // 1. Copy dữ liệu INPUT / OUTPUT
+      function copyTest(btn) {
+        const box = btn.closest('.test-box');
+        const rawText = box.querySelector('.test-data').innerText;
+        const cleanText = rawText.replace(/^\n+|\n+$/g, '');
+
+        navigator.clipboard.writeText(cleanText).then(() => {
+          const original = btn.innerText;
+          btn.innerText = '✓ Đã copy';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.innerText = original;
+            btn.classList.remove('copied');
+          }, 1500);
+        });
+      }
+
+      // 2. Đóng/mở ngăn chứa Dạng bài trong danh sách bài tập
+      function toggleCardTags(e, btn) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        const drawer = btn.previousElementSibling;
+        drawer.classList.toggle('open');
+        btn.classList.toggle('active');
+      }
+
+      // 3. Tự động gắn nút Copy cho tất cả khung code trên trang
+      document.addEventListener('DOMContentLoaded', function () {
+        const codeBlocks = document.querySelectorAll('pre:not(.test-data)');
+
+        codeBlocks.forEach((pre) => {
+          const container = pre.closest('.highlighter-rouge') || pre;
+          if (container.querySelector('.code-copy-btn')) return;
+
+          const btn = document.createElement('button');
+          btn.className = 'code-copy-btn';
+          btn.type = 'button';
+          btn.innerText = 'Copy';
+
+          btn.addEventListener('click', () => {
+            const codeTarget = pre.querySelector('.rouge-code pre') || pre.querySelector('code') || pre;
+            const cleanCode = codeTarget.innerText.replace(/\n$/, '');
+
+            navigator.clipboard.writeText(cleanCode).then(() => {
+              btn.innerText = '✓ Đã copy';
+              btn.classList.add('copied');
+              setTimeout(() => {
+                btn.innerText = 'Copy';
+                btn.classList.remove('copied');
+              }, 1500);
+            });
+          });
+
+          container.appendChild(btn);
+        });
+      });
+    </script>
   </head>
+
   <body>
     <section class="page-header">
-      <!-- 1. Tên trang web -->
       <h1 class="project-name">Sổ tay của orain</h1>
-      
-      <!-- 2. Slogan / Mô tả -->
       <h2 class="project-tagline">Nơi lưu trữ niềm đam mê lập trình thi đấu</h2>
 
-      <!-- 3. Thanh Menu nằm bên dưới (Tự động sáng khi chọn trang) -->
       <div class="nav-menu">
         <a href="{{ '/' | relative_url }}" class="{% if page.url == '/' or page.url == '/index.html' %}active{% endif %}">Giới thiệu</a>
         <a href="{{ '/Posts/BaiViet.html' | relative_url }}" class="{% if page.url contains 'BaiViet' or page.url contains 'Posts' or page.url contains 'post' %}active{% endif %}">Bài viết</a>
         <a href="{{ '/LienHe.html' | relative_url }}" class="{% if page.url contains 'LienHe' %}active{% endif %}">Liên hệ</a>
       </div>
-    
     </section>
 
     <section class="main-content">
