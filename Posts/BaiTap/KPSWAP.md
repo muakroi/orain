@@ -362,6 +362,13 @@ $$
 Ở đây, ta nhận thấy: 
 > Người ở vị trí xuất phát đã đi hết một vòng và quay lại vị trí ban đầu, nhưng những người còn lại đã xoay vòng một vị trí.
 
+Vì vậy, hãy phân tích: 
+
+$$p = q*n + r$$ 
+
+Trong đó: 
+- q: Số vòng trọn vẹn. 
+- r: Số lần đổi chỗ còn dư. $(0 \le r \l n)$  
 
 <div class="note-box">
   <span class="note-title">💡 Nhận xét 1: Tính chất chu kỳ trên vòng tròn</span>
