@@ -38,14 +38,19 @@ title: KPSWAP
 
 <a href="../GiaiBai.html" class="back-btn">← Quay lại </a>
 
-<div class="problem-header">
-  <div class="problem-meta">
-    <span class="problem-code">KPSWAP</span>
-    <span class="problem-spec">⏱ 1.0s</span>
-    <span class="problem-spec">💾 256MB</span>
-    <span class="tag">Số học</span>
+<div class="prob-banner">
+  <h1 class="prob-main-title">
+    <span class="prob-id">KPSWAP</span>
+    <span class="prob-sep">—</span>
+    <span class="prob-name">Người bên cạnh</span>
+  </h1>
+
+  <div class="prob-meta-bar">
+    <span class="prob-pill pill-time">⏱ Thời gian: <b>1.0s</b></span>
+    <span class="prob-pill pill-mem">💾 Bộ nhớ: <b>256MB</b></span>
+    <span class="prob-pill pill-diff">⚡ Độ khó: <b>Khá</b></span>
+    <span class="prob-pill pill-topic">🏷️ Dạng bài: <b>Số học</b></span>
   </div>
-  <h1 class="problem-title">Người bên cạnh</h1>
 </div>
 
 Có $n$ người (đánh số $1, 2, \dots, n$) đứng thành vòng tròn theo chiều ngược chiều kim đồng hồ, hướng vào tâm vòng tròn. Vị trí ban đầu của người số $1$ gọi là **vị trí xuất phát**.
