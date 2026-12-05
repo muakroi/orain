@@ -223,6 +223,7 @@
         overflow: hidden;
       }
 
+      /* Viền nhấn 1 màu nổi bật ở cạnh trên */
       .prob-banner::before {
         content: "";
         position: absolute;
@@ -230,7 +231,16 @@
         left: 0;
         right: 0;
         height: 3px;
-        background: linear-gradient(90deg, #3fb950, #58a6ff, #bc8cff);
+        background: #58a6ff;
+      }
+
+      /* Hàng trên: Tiêu đề bên trái + Nút Dạng bài bên phải */
+      .prob-top-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
       }
 
       .prob-main-title {
@@ -262,46 +272,9 @@
         color: #ffffff !important;
       }
 
-      .prob-meta-bar {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 10px;
-        margin-top: 16px !important;
-        padding-top: 14px !important;
-        border-top: 1px solid #21262d !important;
-      }
-
-      .prob-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-        font-size: 0.83rem !important;
-        padding: 4px 12px !important;
-        border-radius: 20px !important;
-        font-weight: 500;
-      }
-
-      .pill-time {
-        color: #38bdf8 !important;
-        background-color: rgba(56, 189, 248, 0.12) !important;
-        border: 1px solid rgba(56, 189, 248, 0.35) !important;
-      }
-
-      .pill-mem {
-        color: #c084fc !important;
-        background-color: rgba(192, 132, 252, 0.12) !important;
-        border: 1px solid rgba(192, 132, 252, 0.35) !important;
-      }
-
-      .pill-diff {
-        color: #fbbf24 !important;
-        background-color: rgba(251, 191, 36, 0.12) !important;
-        border: 1px solid rgba(251, 191, 36, 0.35) !important;
-      }
-
       .prob-topic-spoiler {
         display: inline-block;
+        margin-left: auto;
       }
 
       .prob-topic-btn {
@@ -313,7 +286,7 @@
         color: #34d399 !important;
         background-color: rgba(52, 211, 153, 0.12) !important;
         border: 1px solid rgba(52, 211, 153, 0.35) !important;
-        padding: 4px 12px !important;
+        padding: 5px 13px !important;
         border-radius: 20px !important;
         cursor: pointer;
         user-select: none;
@@ -356,7 +329,7 @@
         color: #a7f3d0 !important;
         background-color: #0d1117 !important;
         border: 1px solid rgba(52, 211, 153, 0.4) !important;
-        padding: 3px 10px !important;
+        padding: 4px 11px !important;
         border-radius: 14px !important;
       }
 
@@ -365,6 +338,45 @@
         to   { opacity: 1; transform: translateX(0); }
       }
 
+      /* Hàng dưới: Thanh thông số Thời gian - Bộ nhớ - Độ khó */
+      .prob-meta-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-top: 16px !important;
+        padding-top: 14px !important;
+        border-top: 1px solid #21262d !important;
+      }
+
+      .prob-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.83rem !important;
+        padding: 4px 12px !important;
+        border-radius: 20px !important;
+        font-weight: 500;
+      }
+
+      .pill-time {
+        color: #38bdf8 !important;
+        background-color: rgba(56, 189, 248, 0.12) !important;
+        border: 1px solid rgba(56, 189, 248, 0.35) !important;
+      }
+
+      .pill-mem {
+        color: #c084fc !important;
+        background-color: rgba(192, 132, 252, 0.12) !important;
+        border: 1px solid rgba(192, 132, 252, 0.35) !important;
+      }
+
+      .pill-diff {
+        color: #fbbf24 !important;
+        background-color: rgba(251, 191, 36, 0.12) !important;
+        border: 1px solid rgba(251, 191, 36, 0.35) !important;
+      }
+      
       /* =========================================================
          6. KHUNG VÍ DỤ INPUT / OUTPUT
       ========================================================= */
