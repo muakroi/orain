@@ -170,9 +170,10 @@
       }
 
       .tags-drawer.open {
-        max-width: 450px;
-        opacity: 1;
-        transform: translateX(0);
+        max-width: 650px; 
+        white-space: normal; 
+        flex-wrap: wrap; 
+        justify-content: flex-end;
       }
 
       .tags-toggle-btn {
@@ -248,9 +249,10 @@
       /* Hàng trên: Tiêu đề bên trái + Cụm Dạng bài bên phải trên cùng 1 trục ngang */
       .prob-top-row {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 16px;
+        gap: 10px 16px;
         min-height: 38px;
       }
 
@@ -264,7 +266,6 @@
         font-size: clamp(1.45rem, 3vw, 1.85rem) !important;
         line-height: 1.25 !important;
         border: none !important;
-        flex-shrink: 0;
       }
 
       .prob-id {
@@ -287,27 +288,33 @@
       /* Cụm nút Dạng bài và ngăn trượt ngang bên phải */
       .banner-topic-group {
         display: flex;
-        align-items: center;
+        align-items: flex-start;
         justify-content: flex-end;
         gap: 8px;
         margin-left: auto;
+        max-width: 100%;
       }
 
       .banner-topic-drawer {
-        display: inline-flex;
+        display: flex;
+        flex-wrap: wrap;
         align-items: center;
-        gap: 8px;
+        justify-content: flex-end;
+        gap: 6px;
         max-width: 0;
+        max-height: 32px;
         opacity: 0;
         overflow: hidden;
         white-space: nowrap;
         transform: translateX(14px);
-        transition: max-width 0.35s ease, opacity 0.25s ease, transform 0.25s ease;
+        transition: max-width 0.35s ease, max-height 0.35s ease, opacity 0.25s ease, transform 0.25s ease;
       }
 
       .banner-topic-drawer.open {
-        max-width: 420px;
+        max-width: 100%;
+        max-height: 200px;
         opacity: 1;
+        white-space: normal;
         transform: translateX(0);
       }
 
