@@ -570,9 +570,9 @@
         btn.classList.toggle('active');
       }
 
-      // Đóng/mở ngăn chứa Dạng bài trong khung tiêu đề bài tập
+      // Đóng/mở danh sách Dạng bài xổ dọc trong khung tiêu đề bài tập
       function toggleBannerTopics(btn) {
-        const drawer = btn.previousElementSibling;
+        const drawer = btn.closest('.banner-topic-group').querySelector('.banner-topic-drawer');
         drawer.classList.toggle('open');
         btn.classList.toggle('active');
       }
