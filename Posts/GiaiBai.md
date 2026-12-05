@@ -94,24 +94,17 @@ title: Giải bài
 Lưu trữ đề bài, phân tích ý tưởng và lời giải chi tiết các bài lập trình thi đấu hay.
 
 <div class="prob-list">
-
-  <a href="BaiTap/KPSWAP.html" class="problem-card" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; text-decoration: none;">
-    <span style="font-weight: bold; color: #ffffff; font-size: 1.05rem;">KPSWAP</span>
-  
+  <a href="BaiTap/KPSWAP.html" class="problem-card">
+    <span style="font-weight: bold; color: #ffffff; font-size: 1.05rem; flex-shrink: 0;">KPSWAP</span>
     <div class="prob-row-right">
       <div class="tags-drawer">
         <span class="tag">Số học</span>
         <span class="tag">Mô phỏng</span>
       </div>
-  
       <button type="button" class="tags-toggle-btn" onclick="toggleCardTags(event, this)">
-        <span class="tags-toggle-arrow">◂</span> Dạng bài
+        <span class="drawer-arrow">◂</span> Dạng bài
       </button>
-  
-      <span class="diff-kha">Khá</span>
+      <span class="diff-kha" style="flex-shrink: 0;">Khá</span>
     </div>
   </a>
-
-  <!-- Sau này thêm bài mới, chỉ cần copy khối <a href="...">...</a> ở trên và dán xuống dưới đây -->
-
 </div>
