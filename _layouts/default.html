@@ -82,8 +82,14 @@
       /* =========================================================
          3. CARD TỔNG QUÁT & TAG GHI CHÚ
       ========================================================= */
+      .card-grid {
+        background: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+
       .card,
-      div[class*="card"]:not([class*="grid"]):not([class*="list"]):not([class*="wrapper"]):not([class*="container"]):not([class$="cards"]),
+      div[class*="card"]:not(.card-grid):not([class*="grid"]):not([class*="list"]):not([class*="wrapper"]):not([class*="container"]),
       div[class*="item"],
       div[class*="box"] {
         background-color: #161b22 !important;
@@ -94,12 +100,12 @@
 
       /* Hiệu ứng nhích nhẹ, sáng viền và đổ bóng khi rê chuột vào từng thẻ */
       .card,
-      div[class*="card"]:not([class*="grid"]):not([class*="list"]):not([class*="wrapper"]):not([class*="container"]):not([class$="cards"]) {
+      div[class*="card"]:not(.card-grid):not([class*="grid"]):not([class*="list"]):not([class*="wrapper"]):not([class*="container"]) {
         transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
       }
 
       .card:hover,
-      div[class*="card"]:not([class*="grid"]):not([class*="list"]):not([class*="wrapper"]):not([class*="container"]):not([class$="cards"]):hover {
+      div[class*="card"]:not(.card-grid):not([class*="grid"]):not([class*="list"]):not([class*="wrapper"]):not([class*="container"]):hover {
         transform: translateY(-4px) !important;
         border-color: #58a6ff !important;
         box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35) !important;
