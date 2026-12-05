@@ -89,13 +89,24 @@
         padding: 20px !important;
       }
 
+      /* Hiệu ứng nhích nhẹ, sáng viền và đổ bóng khi rê chuột vào thẻ */
+      div.card, div[class*="card"] {
+        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+      }
+
+      div.card:hover, div[class*="card"]:hover {
+        transform: translateY(-4px) !important;
+        border-color: #58a6ff !important;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35) !important;
+      }
+
       .card p, div[class*="card"] p, .summary, .description {
         color: #c9d1d9 !important;
         font-size: 1.05em !important;
         opacity: 1 !important;
         font-weight: 400 !important;
       }
-
+      
       .badge, .tag {
         background-color: #0d1117 !important;
         color: #58a6ff !important;
