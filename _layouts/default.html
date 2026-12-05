@@ -530,8 +530,38 @@
         color: #3fb950 !important;
         border-color: #3fb950 !important;
       }
+      
+      /* =========================================================
+      8. KHUNG NHẬN XÉT & LƯU Ý (BLOCKQUOTE)
+      ========================================================= */
+      .main-content blockquote {
+        background: linear-gradient(90deg, rgba(56, 189, 248, 0.12) 0%, #161b22 100%) !important;
+        border-left: 4px solid #38bdf8 !important;
+        border-top: 1px solid rgba(56, 189, 248, 0.2) !important;
+        border-right: 1px solid rgba(56, 189, 248, 0.2) !important;
+        border-bottom: 1px solid rgba(56, 189, 248, 0.2) !important;
+        border-radius: 0 8px 8px 0 !important;
+        padding: 14px 18px !important;
+        margin: 18px 0 !important;
+        color: #e6edf3 !important; /* Chữ trắng sáng rõ nét */
+        font-style: normal !important;
+      }
+      
+      .main-content blockquote p {
+        margin: 0 0 8px 0 !important;
+        color: #e6edf3 !important;
+      }
+      
+      .main-content blockquote p:last-child {
+        margin-bottom: 0 !important;
+      }
+      
+      .main-content blockquote strong {
+        color: #38bdf8 !important; /* Làm nổi bật cụm từ in đậm đầu nhận xét */
+      }
+      
     </style>
-
+    
     <script>
       // 1. Copy dữ liệu INPUT / OUTPUT
       function copyTest(btn) {
