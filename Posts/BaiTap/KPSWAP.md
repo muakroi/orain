@@ -322,10 +322,20 @@ Giả sử có 5 người, mảng ban đầu như sau:
 
 $$[1, 2, 3, 4, 5]$$
 
-**Trường hợp $p < n$**
+#### Tường hợp $p \le n$:
 
 Với p = 2, người ở vị trí xuất phát đổi chỗ với người bên phải liên tiếp 2 lần.  
 Ta thu được: 
+
+$$[1, 2, 3, 4, 5]$$
+
+$$
+\begin{gathered}
+[1, 2, 3, 4, 5] \\[6pt]
+\color{#58a6ff}{\Large\Downarrow} \\[6pt]
+[2, 3, 1, 4, 5]
+\end{gathered}
+$$
 
 $$[2, 3, 1, 4, 5]$$
 
@@ -340,9 +350,20 @@ Sau p lần đổi chỗ:
 
 $$[a_1, a_2, \dots, a_p, a_0, \dots]$$
 
-**Trường hợp khi $p > n$**
+#### Tường hợp $p > n$:
 
-Với p = 5, ta thu được: 
+Với p = 5, người ở vị trí xuất phát đổi chỗ với người bên phải liên tiếp 5 lần.  
+Ta thu được:
+
+$$[1, 2, 3, 4, 5]$$
+
+$$
+\begin{gathered}
+[1, 2, 3, 4, 5] \\[6pt]
+\color{#58a6ff}{\Large\Downarrow} \\[6pt]
+[2, 3, 1, 4, 5]
+\end{gathered}
+$$
 
 $$[1, 3, 4, 5, 2]$$
 
