@@ -49,7 +49,14 @@ title: KPSWAP
     <span class="prob-pill pill-time">⏱ Thời gian: <b>1.0s</b></span>
     <span class="prob-pill pill-mem">💾 Bộ nhớ: <b>256MB</b></span>
     <span class="prob-pill pill-diff">⚡ Độ khó: <b>Khá</b></span>
-    <span class="prob-pill pill-topic">🏷️ Dạng bài: <b>Số học</b></span>
+
+    <details class="prob-topic-spoiler">
+      <summary class="prob-topic-btn">🏷️ Dạng bài <span class="topic-arrow">▸</span></summary>
+      <span class="prob-topic-list">
+        <span class="prob-topic-chip">Số học</span>
+        <span class="prob-topic-chip">Mô phỏng</span>
+      </span>
+    </details>
   </div>
 </div>
 
