@@ -567,6 +567,13 @@
         btn.classList.toggle('active');
       }
 
+      // Đóng/mở ngăn chứa Dạng bài trong khung tiêu đề bài tập
+      function toggleBannerTopics(btn) {
+        const drawer = btn.previousElementSibling;
+        drawer.classList.toggle('open');
+        btn.classList.toggle('active');
+      }
+      
       // 3. Tự động gắn nút Copy cho tất cả khung code trên trang
       document.addEventListener('DOMContentLoaded', function () {
         const codeBlocks = document.querySelectorAll('pre:not(.test-data)');
