@@ -96,7 +96,7 @@ Lưu trữ đề bài, phân tích ý tưởng và lời giải chi tiết các 
 <div class="prob-list">
 
   <!-- Bài 1: KPSWAP -->
-  <a href="BaiTap/KPSWAp.html" class="prob-row">
+  <a href="BaiTap/KPSWAP.html" class="prob-row">
     <span class="prob-title">KPSWAP</span>
     <div class="prob-badges">
       <span class="diff-kha">Khá</span>
