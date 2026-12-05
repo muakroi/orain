@@ -329,7 +329,7 @@ Ta thu được:
 
 $$
 \begin{gathered}
-[1, 2, 3, 4, 5] \\[6pt]
+{[1, 2, 3, 4, 5]} \\[6pt]
 \color{#58a6ff}{\Large\Downarrow} \\[6pt]
 [2, 3, 1, 4, 5]
 \end{gathered}
@@ -353,7 +353,7 @@ Ta thu được:
 
 $$
 \begin{gathered}
-[1, 2, 3, 4, 5] \\[6pt]
+{[1, 2, 3, 4, 5]} \\[6pt]
 \color{#58a6ff}{\Large\Downarrow} \\[6pt]
 [1, 3, 4, 5, 2]
 \end{gathered}
