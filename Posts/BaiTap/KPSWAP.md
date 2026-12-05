@@ -311,6 +311,7 @@ Với giới hạn số nguyên tố này, ta có thể sử dụng sàng số n
 Để thuận tiện cho các phép toán sau này, ta sẽ đánh số các vị trí từ $0$ đến $n - 1$ theo chiều bên phải. 
 
 Ban đầu: 
+
 $$A = [0, 1, 2, \dots, n]$$
 
 Vị trí xuất phát là vị trí $0.$
@@ -320,9 +321,12 @@ Vị trí xuất phát là vị trí $0.$
 Giả sử ở lượt này có $p$ lượt đổi chỗ. 
 
 Gọi vị trí của người ở vị trí $x$ sau khi đổi chỗ $p$ lần là:  
+
 $$F(x, p)$$ 
 
-Gọi: $$r = p mod n$$
+Đặt: 
+
+$$r = p mod n$$
 
 Người ở vị trí $0$ sẽ di chuyển tới vị trí:
 $$F(0, p) = r$$
