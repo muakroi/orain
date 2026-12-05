@@ -249,10 +249,9 @@
       /* Hàng trên: Tiêu đề bên trái + Cụm Dạng bài bên phải trên cùng 1 trục ngang */
       .prob-top-row {
         display: flex;
-        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 10px 16px;
+        gap: 20px;
         min-height: 38px;
       }
 
@@ -287,57 +286,22 @@
 
       /* Cụm nút Dạng bài và ngăn trượt ngang bên phải */
       .banner-topic-group {
+        flex: 1;
         display: flex;
-        align-items: flex-start;
-        justify-content: flex-end;
-        gap: 8px;
-        margin-left: auto;
-        max-width: 100%;
-      }
-
-      .banner-topic-drawer {
-        display: flex;
-        flex-wrap: wrap;
+        flex-direction: column;
         align-items: center;
-        justify-content: flex-end;
-        gap: 6px;
-        max-width: 0;
-        max-height: 32px;
-        opacity: 0;
-        overflow: hidden;
-        white-space: nowrap;
-        transform: translateX(14px);
-        transition: max-width 0.35s ease, max-height 0.35s ease, opacity 0.25s ease, transform 0.25s ease;
-      }
-
-      .banner-topic-drawer.open {
-        max-width: 100%;
-        max-height: 200px;
-        opacity: 1;
-        white-space: normal;
-        transform: translateX(0);
-      }
-
-      .banner-topic-chip {
-        display: inline-flex;
-        align-items: center;
-        height: 30px;
-        padding: 0 12px !important;
-        font-size: 0.82rem !important;
-        font-weight: 600 !important;
-        color: #a7f3d0 !important;
-        background-color: #0d1117 !important;
-        border: 1px solid rgba(52, 211, 153, 0.4) !important;
-        border-radius: 20px !important;
+        justify-content: center;
       }
 
       .banner-topic-btn {
         display: inline-flex !important;
         align-items: center;
+        justify-content: center;
         gap: 6px;
-        height: 30px;
-        padding: 0 13px !important;
-        font-size: 0.83rem !important;
+        min-width: 140px;
+        height: 32px;
+        padding: 0 14px !important;
+        font-size: 0.84rem !important;
         font-weight: 600 !important;
         color: #34d399 !important;
         background-color: rgba(52, 211, 153, 0.12) !important;
@@ -345,7 +309,6 @@
         border-radius: 20px !important;
         cursor: pointer;
         user-select: none;
-        flex-shrink: 0;
         transition: all 0.2s ease;
       }
 
@@ -356,7 +319,7 @@
 
       .banner-topic-arrow {
         display: inline-block;
-        font-size: 0.75rem;
+        font-size: 0.8rem;
         transition: transform 0.25s ease;
       }
 
@@ -364,18 +327,51 @@
         transform: rotate(180deg);
       }
 
+      /* Danh sách dạng bài xổ dọc thẳng hàng ngay bên dưới nút */
+      .banner-topic-drawer {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        margin-top: 0;
+        transform: translateY(-6px);
+        transition: max-height 0.35s ease, opacity 0.25s ease, margin-top 0.25s ease, transform 0.25s ease;
+      }
+
+      .banner-topic-drawer.open {
+        max-height: 350px;
+        opacity: 1;
+        margin-top: 8px;
+        transform: translateY(0);
+      }
+
+      .banner-topic-chip {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 140px;
+        height: 28px;
+        padding: 0 14px !important;
+        font-size: 0.81rem !important;
+        font-weight: 600 !important;
+        color: #a7f3d0 !important;
+        background-color: #0d1117 !important;
+        border: 1px solid rgba(52, 211, 153, 0.4) !important;
+        border-radius: 20px !important;
+        text-align: center;
+      }
+
       /* Tự xuống hàng gọn trên màn hình điện thoại nhỏ */
-      @media (max-width: 680px) {
+      @media (max-width: 640px) {
         .prob-top-row {
           flex-wrap: wrap;
         }
         .banner-topic-group {
-          width: 100%;
-          justify-content: flex-start;
-          flex-direction: row-reverse;
-        }
-        .banner-topic-drawer {
-          transform: translateX(-10px);
+          flex: 1 1 100%;
+          margin-top: 6px;
         }
       }
 
