@@ -300,6 +300,17 @@ Ta cần tìm quy luật dịch chuyển của một lượt thay vì đổi ch�
 
 Với giới hạn số nguyên tố này, ta có thể sử dụng sàng số nguyên tố - Eratosthenes để lấy danh sách $p_i.$
 
+### 2. Biểu diễn vòng tròn bằng mảng 
+
+Để thuận tiện cho các phép toán sau này, ta sẽ đánh số các vị trí từ $0$ đến $n - 1$ theo chiều bên phải. 
+
+Ban đầu: 
+$$A = [0, 1, 2, \dots, n]$$
+
+Vị trí xuất phát là vị trí $0.$
+
+### 3. Sự thay đổi vị trí ở mỗi lượt 
+
 <div class="note-box">
   <span class="note-title">💡 Nhận xét 1: Tính chất chu kỳ trên vòng tròn</span>
   Vì vòng tròn có đúng $n$ người, nếu một người đổi chỗ sang phải liên tiếp $n$ lần thì người đó sẽ đi trọn một vòng và quay về đúng vị trí ban đầu. Do đó, số lần đổi chỗ thực chất ở lượt $i$ chỉ là:
