@@ -368,7 +368,9 @@ $$p = q \cdot n + r$$
 
 Trong đó: 
 - q: Số vòng trọn vẹn. 
-- r: Số lần đổi chỗ còn dư. $(0 \le r \lt n)$  
+- r: Số lần đổi chỗ còn dư. $(0 \le r \lt n)$
+
+Từ đây, chúng ta chỉ cần xử lý 2 phần này, thay vì thực hiện p phép swap. 
 
 <div class="note-box">
   <span class="note-title">💡 Nhận xét 1: Tính chất chu kỳ trên vòng tròn</span>
