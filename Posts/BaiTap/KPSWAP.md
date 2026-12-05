@@ -378,7 +378,9 @@ Ta xây dựng một hàm như sau:
 
 $$F(x, p) = vị trí mới của người đang ở vị trí x$$
 
+Với: 
 
+$$q = \left\lfloor \frac{p}{n} \right\rfloor, \qquad r = p \bmod n$$
 
 <div class="note-box">
   <span class="note-title">💡 Nhận xét 1: Tính chất chu kỳ trên vòng tròn</span>
