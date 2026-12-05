@@ -556,10 +556,10 @@
         btn.classList.toggle('active');
       }
 
-      // Đóng/mở danh sách Dạng bài xổ dọc trong khung tiêu đề bài tập
+      // Đóng/mở danh sách Dạng bài nằm bên dưới khung tiêu đề
       function toggleBannerTopics(btn) {
-        const drawer = btn.closest('.banner-topic-group').querySelector('.banner-topic-drawer');
-        drawer.classList.toggle('open');
+        const bar = btn.closest('.prob-tags-bar');
+        bar.classList.toggle('open');
         btn.classList.toggle('active');
       }
       
