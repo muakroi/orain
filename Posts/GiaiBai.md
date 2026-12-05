@@ -95,13 +95,20 @@ Lưu trữ đề bài, phân tích ý tưởng và lời giải chi tiết các 
 
 <div class="prob-list">
 
-  <!-- Bài 1: KPSWAP -->
-  <a href="BaiTap/KPSWAP.html" class="prob-row">
-    <span class="prob-title">KPSWAP</span>
-    <div class="prob-badges">
+  <a href="BaiTap/KPSWAP.html" class="problem-card" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; text-decoration: none;">
+    <span style="font-weight: bold; color: #ffffff; font-size: 1.05rem;">KPSWAP</span>
+  
+    <div class="prob-row-right">
+      <div class="tags-drawer">
+        <span class="tag">Số học</span>
+        <span class="tag">Mô phỏng</span>
+      </div>
+  
+      <button type="button" class="tags-toggle-btn" onclick="toggleCardTags(event, this)">
+        <span class="tags-toggle-arrow">◂</span> Dạng bài
+      </button>
+  
       <span class="diff-kha">Khá</span>
-      <span class="algo-tag">Số học</span>
-      <span class="algo-tag">Mô phỏng</span>
     </div>
   </a>
 
