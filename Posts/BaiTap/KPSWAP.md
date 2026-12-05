@@ -46,13 +46,17 @@ title: KPSWAP
       <span class="prob-name">Người bên cạnh</span>
     </h1>
 
-    <details class="prob-topic-spoiler">
-      <summary class="prob-topic-btn">🏷️ Dạng bài <span class="topic-arrow">▸</span></summary>
-      <span class="prob-topic-list">
-        <span class="prob-topic-chip">Số học</span>
-        <span class="prob-topic-chip">Mô phỏng</span>
-      </span>
-    </details>
+    <div class="banner-topic-group">
+      <div class="banner-topic-drawer">
+        <span class="banner-topic-chip">Số học</span>
+        <span class="banner-topic-chip">Mô phỏng</span>
+      </div>
+
+      <button type="button" class="banner-topic-btn" onclick="toggleBannerTopics(this)">
+        <span class="banner-topic-arrow">◂</span>
+        <span>🏷️ Dạng bài</span>
+      </button>
+    </div>
   </div>
 
   <div class="prob-meta-bar">
