@@ -152,28 +152,34 @@
       .prob-row-right {
         display: flex;
         align-items: center;
+        justify-content: flex-end;
+        flex: 1;
+        min-width: 0;
         gap: 8px;
         margin-left: auto;
-        flex-shrink: 0;
       }
 
       .tags-drawer {
         display: inline-flex;
         align-items: center;
+        justify-content: flex-end;
         gap: 6px;
         max-width: 0;
+        max-height: 32px;
         opacity: 0;
         overflow: hidden;
         white-space: nowrap;
         transform: translateX(12px);
-        transition: max-width 0.35s ease, opacity 0.25s ease, transform 0.25s ease;
+        transition: max-width 0.35s ease, max-height 0.35s ease, opacity 0.25s ease, transform 0.25s ease;
       }
 
       .tags-drawer.open {
-        max-width: 650px; 
-        white-space: normal; 
-        flex-wrap: wrap; 
-        justify-content: flex-end;
+        max-width: 100%;
+        max-height: 150px;
+        opacity: 1 !important;
+        white-space: normal;
+        flex-wrap: wrap;
+        transform: translateX(0) !important;
       }
 
       .tags-toggle-btn {
