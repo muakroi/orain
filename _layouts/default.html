@@ -401,6 +401,92 @@
     to   { opacity: 1; transform: translateX(0); }
   }
 </style>
+
+<style>
+  /* --- Khung chứa cụm bên phải của từng bài trong danh sách --- */
+  .prob-row-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  /* Ngăn chứa tag trượt từ phải sang trái */
+  .tags-drawer {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 0;
+    opacity: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    transform: translateX(12px);
+    transition: max-width 0.35s ease, opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .tags-drawer.open {
+    max-width: 450px;
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* Nút bấm đóng/mở dạng bài */
+  .tags-toggle-btn {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 5px;
+    background-color: rgba(88, 166, 255, 0.1) !important;
+    color: #58a6ff !important;
+    border: 1px solid rgba(88, 166, 255, 0.35) !important;
+    border-radius: 20px !important;
+    padding: 3px 11px !important;
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s ease;
+  }
+
+  .tags-toggle-btn:hover {
+    background-color: rgba(88, 166, 255, 0.2) !important;
+    border-color: #58a6ff !important;
+  }
+
+  .tags-toggle-arrow {
+    display: inline-block;
+    font-size: 0.75rem;
+    transition: transform 0.25s ease;
+  }
+
+  /* Khi mở ra, mũi tên ◂ xoay thành ▸ để báo hiệu bấm lần nữa sẽ thu gọn về bên phải */
+  .tags-toggle-btn.active .tags-toggle-arrow {
+    transform: rotate(180deg);
+  }
+
+  /* Tự xuống hàng gọn gàng nếu xem trên màn hình điện thoại nhỏ */
+  @media (max-width: 600px) {
+    .prob-row-right {
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .tags-drawer.open {
+      white-space: normal;
+    }
+  }
+</style>
+
+<script>
+  function toggleCardTags(e, btn) {
+    // Chặn hành vi mở link bài tập của thẻ <a> bao ngoài khi bấm vào nút tag
+    e.preventDefault();
+    e.stopPropagation();
+
+    const drawer = btn.previousElementSibling;
+    drawer.classList.toggle('open');
+    btn.classList.toggle('active');
+  }
+</script>
   
   <head>
     <meta charset="UTF-8">
