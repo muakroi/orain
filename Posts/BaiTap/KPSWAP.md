@@ -364,11 +364,11 @@ $$
 
 Vì vậy, hãy phân tích: 
 
-$$p = q*n + r$$ 
+$$p = q \cdot n + r$$ 
 
 Trong đó: 
 - q: Số vòng trọn vẹn. 
-- r: Số lần đổi chỗ còn dư. $(0 \le r \l n)$  
+- r: Số lần đổi chỗ còn dư. $(0 \le r \lt n)$  
 
 <div class="note-box">
   <span class="note-title">💡 Nhận xét 1: Tính chất chu kỳ trên vòng tròn</span>
