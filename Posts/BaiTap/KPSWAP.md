@@ -322,7 +322,9 @@ Giả sử có 5 người, mảng ban đầu như sau:
 
 $$[1, 2, 3, 4, 5]$$
 
-Với p = 2, người ở vị trí xuất phát đổi chỗ với người bên phải liên tiếp 2 lần  
+**Trường hợp $p < n$**
+
+Với p = 2, người ở vị trí xuất phát đổi chỗ với người bên phải liên tiếp 2 lần.  
 Ta thu được: 
 
 $$[2, 3, 1, 4, 5]$$
@@ -338,6 +340,14 @@ Sau p lần đổi chỗ:
 
 $$[a_1, a_2, \dots, a_p, a_0, \dots]$$
 
+**Trường hợp khi $p > n$**
+
+Với p = 5, ta thu được: 
+
+$$[1, 3, 4, 5, 2]$$
+
+Ở đây, ta nhận thấy: 
+> Người ở vị trí xuất phát đã đi hết một vòng và quay lại vị trí ban đầu, nhưng những người còn lại đã xoay vòng một vị trí.
 
 
 <div class="note-box">
