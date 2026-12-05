@@ -6,7 +6,7 @@ prob_name: Người bên cạnh
 time: 1.0s
 memory: 256MB
 difficulty: Khá
-tags: [Số học, Mô phỏng, Quy hoạch động, Tìm kiếm nhị phân, Cấu trúc dữ liệu]
+tags: [Số học, Mô phỏng]
 ---
 
 <style>
