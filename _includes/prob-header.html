@@ -8,16 +8,16 @@
 
     {% if page.tags and page.tags.size > 0 %}
     <div class="banner-topic-group">
+      <button type="button" class="banner-topic-btn" onclick="toggleBannerTopics(this)">
+        <span>🏷️ Dạng bài</span>
+        <span class="banner-topic-arrow">▾</span>
+      </button>
+
       <div class="banner-topic-drawer">
         {% for tag in page.tags %}
           <span class="banner-topic-chip">{{ tag }}</span>
         {% endfor %}
       </div>
-
-      <button type="button" class="banner-topic-btn" onclick="toggleBannerTopics(this)">
-        <span class="banner-topic-arrow">◂</span>
-        <span>🏷️ Dạng bài</span>
-      </button>
     </div>
     {% endif %}
   </div>
