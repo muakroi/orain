@@ -336,7 +336,7 @@ $$
 $$
 
 Ở đây, thay vì nghĩ là ta đang thực hiện phép swap thì hãy nghĩ rằng: 
-> Người ở vị trí xuất phát di chuyển sang phải 2 vị trí, nhưng người mà họ đi qua sẽ dịch sang trái 1 vị trí.
+> Người ở vị trí xuất phát di chuyển sang phải 2 vị trí, những người mà họ đi qua sẽ dịch sang trái 1 vị trí.
 
 Tổng quát, nếu có: 
 
@@ -371,6 +371,14 @@ Trong đó:
 - r: Số lần đổi chỗ còn dư. $(0 \le r \lt n)$
 
 Từ đây, chúng ta chỉ cần xử lý 2 phần này, thay vì thực hiện p phép swap. 
+
+### 4. Công thức xác định vị trí 
+
+Ta xây dựng một hàm như sau: 
+
+$$F(x, p) = vị trí mới của người đang ở vị trí x$$
+
+
 
 <div class="note-box">
   <span class="note-title">💡 Nhận xét 1: Tính chất chu kỳ trên vòng tròn</span>
