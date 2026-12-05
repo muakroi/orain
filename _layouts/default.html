@@ -550,17 +550,25 @@
         });
       }
 
-      // 2. Đóng/mở ngăn chứa Dạng bài trong danh sách bài tập
+      // 2. Đóng/mở ngăn chứa Dạng bài mượt theo đúng chiều rộng thật của các thẻ
       function toggleCardTags(e, btn) {
         e.preventDefault();
         e.stopPropagation();
 
         const container = btn.closest('.prob-row-right') || btn.parentElement;
         const drawer = container.querySelector('.tags-drawer');
-        if (drawer) {
-          drawer.classList.toggle('open');
+        if (!drawer) return;
+
+        const isOpen = drawer.classList.contains('open');
+        if (isOpen) {
+          drawer.style.maxWidth = '0px';
+          drawer.classList.remove('open');
+          btn.classList.remove('active');
+        } else {
+          drawer.classList.add('open');
+          btn.classList.add('active');
+          drawer.style.maxWidth = drawer.scrollWidth + 'px';
         }
-        btn.classList.toggle('active');
       }
 
       // Đóng/mở danh sách Dạng bài nằm bên dưới khung tiêu đề
