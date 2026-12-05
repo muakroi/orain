@@ -328,7 +328,7 @@ Ta thu được:
 $$[2, 3, 1, 4, 5]$$
 
 Ở đây, thay vì nghĩ là ta đang thực hiện phép swap thì hãy nghĩ rằng: 
-> **Người ở vị trí xuất phát di chuyển sang phải 2 vị trí, nhưng người mà họ đi qua sẽ dịch sang trái 1 vị trí.
+> Người ở vị trí xuất phát di chuyển sang phải 2 vị trí, nhưng người mà họ đi qua sẽ dịch sang trái 1 vị trí.
 
 Tổng quát, nếu có: 
 
