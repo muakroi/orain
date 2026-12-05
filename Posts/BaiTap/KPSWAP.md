@@ -317,6 +317,17 @@ Vị trí xuất phát là vị trí $0.$
 
 ### 3. Sự thay đổi vị trí ở mỗi lượt 
 
+Giả sử ở lượt này có $p$ lượt đổi chỗ. 
+
+Gọi vị trí của người ở vị trí $x$ sau khi đổi chỗ $p$ lần là:  
+$$F(x, p)$$ 
+
+Gọi: $$r = p mod n$$
+
+Người ở vị trí $0$ sẽ di chuyển tới vị trí:
+$$F(0, p) = r$$
+
+
 <div class="note-box">
   <span class="note-title">💡 Nhận xét 1: Tính chất chu kỳ trên vòng tròn</span>
   Vì vòng tròn có đúng $n$ người, nếu một người đổi chỗ sang phải liên tiếp $n$ lần thì người đó sẽ đi trọn một vòng và quay về đúng vị trí ban đầu. Do đó, số lần đổi chỗ thực chất ở lượt $i$ chỉ là:
