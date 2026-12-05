@@ -346,7 +346,7 @@ Sau p lần đổi chỗ:
 
 $$[a_1, a_2, \dots, a_p, a_0, \dots]$$
 
-#### Tường hợp $p > n$:
+#### Tường hợp $p \lt n$:
 
 Với p = 5, người ở vị trí xuất phát đổi chỗ với người bên phải liên tiếp 5 lần.  
 Ta thu được:
