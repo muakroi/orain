@@ -257,7 +257,6 @@
     overflow: hidden;
   }
 
-  /* Dải màu gradient tạo điểm nhấn ở cạnh trên */
   .prob-banner::before {
     content: "";
     position: absolute;
@@ -268,7 +267,6 @@
     background: linear-gradient(90deg, #3fb950, #58a6ff, #bc8cff);
   }
 
-  /* Tên chính: KPSWAP và tên bài to bằng nhau */
   .prob-main-title {
     display: flex;
     flex-wrap: wrap;
@@ -298,7 +296,7 @@
     color: #ffffff !important;
   }
 
-  /* Thanh thông số nổi bật bên dưới */
+  /* Thanh thông số bên dưới */
   .prob-meta-bar {
     display: flex;
     flex-wrap: wrap;
@@ -319,7 +317,6 @@
     font-weight: 500;
   }
 
-  /* Màu riêng cho từng loại thông số */
   .pill-time {
     color: #38bdf8 !important;
     background-color: rgba(56, 189, 248, 0.12) !important;
@@ -338,10 +335,70 @@
     border: 1px solid rgba(251, 191, 36, 0.35) !important;
   }
 
-  .pill-topic {
+  /* --- Nút sổ xuống / đóng lại cho Dạng bài --- */
+  .prob-topic-spoiler {
+    display: inline-block;
+  }
+
+  .prob-topic-btn {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.83rem !important;
+    font-weight: 600 !important;
     color: #34d399 !important;
     background-color: rgba(52, 211, 153, 0.12) !important;
     border: 1px solid rgba(52, 211, 153, 0.35) !important;
+    padding: 4px 12px !important;
+    border-radius: 20px !important;
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+    transition: all 0.2s ease;
+  }
+
+  .prob-topic-btn::-webkit-details-marker {
+    display: none;
+  }
+
+  .prob-topic-btn:hover {
+    background-color: rgba(52, 211, 153, 0.22) !important;
+    border-color: #34d399 !important;
+  }
+
+  .topic-arrow {
+    display: inline-block;
+    font-size: 0.75rem;
+    transition: transform 0.2s ease;
+  }
+
+  .prob-topic-spoiler[open] .topic-arrow {
+    transform: rotate(90deg);
+  }
+
+  .prob-topic-list {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-left: 6px;
+    vertical-align: middle;
+    animation: topicReveal 0.2s ease;
+  }
+
+  .prob-topic-chip {
+    font-size: 0.8rem !important;
+    font-weight: 600 !important;
+    color: #a7f3d0 !important;
+    background-color: #0d1117 !important;
+    border: 1px solid rgba(52, 211, 153, 0.4) !important;
+    padding: 3px 10px !important;
+    border-radius: 14px !important;
+  }
+
+  @keyframes topicReveal {
+    from { opacity: 0; transform: translateX(-6px); }
+    to   { opacity: 1; transform: translateX(0); }
   }
 </style>
   
