@@ -316,22 +316,20 @@ $$A = [0, 1, 2, \dots, n]$$
 
 Vị trí xuất phát là vị trí $0.$
 
-### 3. Sự thay đổi vị trí ở mỗi lượt 
+### 3. Bản chất của mỗi lượt đổi chỗ
 
-Giả sử ở lượt này có $p$ lượt đổi chỗ. 
+Giả sử có 5 người, mảng ban đầu như sau: 
 
-Gọi vị trí của người ở vị trí $x$ sau khi đổi chỗ $p$ lần là:  
+$$[1, 2, 3, 4, 5]$$
 
-$$F(x, p)$$ 
+Với p = 2, người ở vị trí xuất phát đổi chỗ với người bên phải liên tiếp 2 lần  
+Ta thu được: 
 
-Đặt: 
+$$[2, 3, 1, 4, 5]$$
 
-$$r = p \bmod n$$
-
-Người ở vị trí $0$ sẽ di chuyển tới vị trí:
-
-$$F(0, p) = r$$
-
+Ở đây, thay vì nghĩ là ta đang thực hiện phép swap thì hãy nghĩ rằng: 
+> Người ở vị trí xuất phát di chuyển sang phải 2 vị trí,
+> nhưng người mà họ đi qua sẽ dịch sang trái 1 vị trí. 
 
 <div class="note-box">
   <span class="note-title">💡 Nhận xét 1: Tính chất chu kỳ trên vòng tròn</span>
