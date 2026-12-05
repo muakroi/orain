@@ -327,8 +327,6 @@ $$[1, 2, 3, 4, 5]$$
 Với p = 2, người ở vị trí xuất phát đổi chỗ với người bên phải liên tiếp 2 lần.  
 Ta thu được: 
 
-$$[1, 2, 3, 4, 5]$$
-
 $$
 \begin{gathered}
 [1, 2, 3, 4, 5] \\[6pt]
@@ -336,8 +334,6 @@ $$
 [2, 3, 1, 4, 5]
 \end{gathered}
 $$
-
-$$[2, 3, 1, 4, 5]$$
 
 Ở đây, thay vì nghĩ là ta đang thực hiện phép swap thì hãy nghĩ rằng: 
 > Người ở vị trí xuất phát di chuyển sang phải 2 vị trí, nhưng người mà họ đi qua sẽ dịch sang trái 1 vị trí.
@@ -355,17 +351,13 @@ $$[a_1, a_2, \dots, a_p, a_0, \dots]$$
 Với p = 5, người ở vị trí xuất phát đổi chỗ với người bên phải liên tiếp 5 lần.  
 Ta thu được:
 
-$$[1, 2, 3, 4, 5]$$
-
 $$
 \begin{gathered}
 [1, 2, 3, 4, 5] \\[6pt]
 \color{#58a6ff}{\Large\Downarrow} \\[6pt]
-[2, 3, 1, 4, 5]
+[1, 3, 4, 5, 2]
 \end{gathered}
 $$
-
-$$[1, 3, 4, 5, 2]$$
 
 Ở đây, ta nhận thấy: 
 > Người ở vị trí xuất phát đã đi hết một vòng và quay lại vị trí ban đầu, nhưng những người còn lại đã xoay vòng một vị trí.
