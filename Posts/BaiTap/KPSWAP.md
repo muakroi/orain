@@ -382,7 +382,7 @@ Với:
 
 $$q = \left\lfloor \frac{p}{n} \right\rfloor, \qquad r = p \bmod n$$
 
-#### Tường hợp 1: Người đang ở vị trí 0
+#### Trường hợp 1: Người đang ở vị trí 0
 
 $$F(0, p) = r$$ 
 
