@@ -1,26 +1,11 @@
 <div class="prob-banner">
-  <div class="prob-top-row">
-    <h1 class="prob-main-title">
-      <span class="prob-id">{{ page.prob_id }}</span>
-      <span class="prob-sep">—</span>
-      <span class="prob-name">{{ page.prob_name }}</span>
-    </h1>
+  <h1 class="prob-main-title">
+    <span class="prob-id">{{ page.prob_id }}</span>
+    <span class="prob-sep">—</span>
+    <span class="prob-name">{{ page.prob_name }}</span>
+  </h1>
 
-    {% if page.tags and page.tags.size > 0 %}
-    <div class="banner-topic-group">
-      <button type="button" class="banner-topic-btn" onclick="toggleBannerTopics(this)">
-        <span>🏷️ Dạng bài</span>
-        <span class="banner-topic-arrow">▾</span>
-      </button>
-
-      <div class="banner-topic-drawer">
-        {% for tag in page.tags %}
-          <span class="banner-topic-chip">{{ tag }}</span>
-        {% endfor %}
-      </div>
-    </div>
-    {% endif %}
-  </div>
+  <div class="prob-divider"></div>
 
   <div class="prob-meta-bar">
     <span class="prob-pill pill-time">⏱ Thời gian: <b>{{ page.time | default: "1.0s" }}</b></span>
@@ -28,3 +13,16 @@
     <span class="prob-pill pill-diff">⚡ Độ khó: <b>{{ page.difficulty | default: "Khá" }}</b></span>
   </div>
 </div>
+
+{% if page.tags and page.tags.size > 0 %}
+<div class="prob-tags-bar">
+  <button type="button" class="banner-topic-btn" onclick="toggleBannerTopics(this)">
+    <span>🏷️ Dạng bài</span>
+    <span class="banner-topic-arrow">▸</span>
+  </button>
+
+  {% for tag in page.tags %}
+    <span class="banner-topic-chip">{{ tag }}</span>
+  {% endfor %}
+</div>
+{% endif %}
