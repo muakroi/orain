@@ -376,7 +376,11 @@ Từ đây, chúng ta chỉ cần xử lý 2 phần này, thay vì thực hiện
 
 Ta xây dựng một hàm như sau: 
 
-$$F(x, p) = \text{vị trí mới của người đang ở vị trí } x$$
+<!-- $$F(x, p) = \text{vị trí mới của người đang ở vị trí } x$$ -->
+
+<p style="text-align: center;">
+  $F(x, p) =$ vị trí mới của người đang ở vị trí $x$
+</p>
 
 Với: 
 
