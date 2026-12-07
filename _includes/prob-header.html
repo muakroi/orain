@@ -36,3 +36,14 @@
   {% endfor %}
 </div>
 {% endif %}
+
+{% if page.has_solution %}
+<div class="prob-tabs" role="tablist">
+  <button type="button" class="prob-tab-btn active" onclick="switchProbTab('statement', this)">
+    📄 Đề bài
+  </button>
+  <button type="button" class="prob-tab-btn" onclick="switchProbTab('editorial', this)">
+    💡 Lời giải &amp; Code
+  </button>
+</div>
+{% endif %}
