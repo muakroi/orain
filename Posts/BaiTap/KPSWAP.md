@@ -392,12 +392,36 @@ $$F(0, p) = r$$
 
 #### Trường hợp 2: Người đang ở vị trí khác 0 
 
-Xét ảnh hưởng của q vòng đi trọn vẹn:
+Tạm thời chưa xét đến r lần còn dư (tức r = 0).  
+Như vừa nãy, ta có phân tích bản chất thì khi có q vòng đi trọn vẹn:  
+- Người ở vị trí 0 vẫn ở vị trí 0
+- Những người còn lại bị dịch sang trái q vị trí (xoay q lần vòng trọn vẹn).
+- Khi xoay, người ở vị trí 1 sẽ trở lại vị trí n - 1 (xoay vòng).
 
-$$y = 1 + \bigl((x - 1 - q) \bmod (n - 1)\bigr)$$ 
+Gọi y là vị trí mới của người ở vị trí $x \ne 0$.
+Sau một vòng, vị trí mới là:  
 
-**Lưu ý:** Cần đảm bảo module không bị âm.  
-Sau đó, xét r lần đổi chỗ còn lại: 
+$$y = 1 + \bigl((x - 1 - q) \bmod (n - 1)\bigr)$$
+
+Tại sao lại có $x - 1?$ Vì vị trí 0 luôn giữ nguyên, chỉ có n - 1 vị trí còn lại là xoay vòng.  
+Tại sao lại có $\bmod (n - 1)?$ Vì khi ta chỉ trừ đi q vòng, thì đó chỉ mới là dịch sang trái. Ta phải $\bmod (n - 1)$ thì vị trí sẽ được bù vào đúng phần xoay vòng bị mất.  
+Tại sao phải cộng thêm 1? Vì ta đang sử dụng vị trí tạm thời là $x - 1$ để sử dụng phép modulo, nên sau khi tính xong phải trả lại 1 để về vị trí ban đầu.  
+
+**Lưu ý:** Cần đảm bảo modulo không bị âm.  
+Bây giờ, ta xét r lần đổi chỗ còn lại: 
+
+#### Trường hợp 1: $y \le r$  
+Vị trí của người đó nằm trong đoạn mà vị trí 0 đi qua. 
+Do đó, người đó phải bị dịch sang trái 1 vị trí. 
+
+$$F(x, p) = y - 1$$ 
+
+#### Trường hợp 2: $y \gt r$  
+Vị trí 0 chưa đi qua vị trí của người đó, nên vị trí của họ không thay đổi. 
+
+$$F(x, p) = y$$
+
+Tóm lại 2 trường hợp, ta có: 
 
 $$
 F(x, p) = \begin{cases}
@@ -406,33 +430,49 @@ y & y \gt r
 \end{cases}
 $$
 
-<div class="note-box">
-  <span class="note-title">💡 Nhận xét 1: Tính chất chu kỳ trên vòng tròn</span>
-  Vì vòng tròn có đúng $n$ người, nếu một người đổi chỗ sang phải liên tiếp $n$ lần thì người đó sẽ đi trọn một vòng và quay về đúng vị trí ban đầu. Do đó, số lần đổi chỗ thực chất ở lượt $i$ chỉ là:
-  $$d = p_i \bmod n$$
-</div>
+### 5. Xác định 2 người bên cạnh t 
 
-<div class="note-box">
-  <span class="note-title">💡 Nhận xét 2: Bản chất của một lượt đổi chỗ</span>
-  Đánh số các vị trí trên vòng tròn theo chiều ngược kim đồng hồ là $0, 1, \dots, n-1$ (với $0$ là vị trí xuất phát). Khi người ở vị trí $0$ đổi chỗ sang phải $d$ lần ($0 \le d < n$):
-  <ul>
-    <li>Người ở vị trí $0$ sẽ di chuyển thẳng tới vị trí $d$.</li>
-    <li>Những người ở vị trí $1, 2, \dots, d$ lần lượt bị đẩy lùi về vị trí $0, 1, \dots, d-1$.</li>
-    <li>Tức là: <b>lấy phần tử đầu mảng (vị trí $0$) và chèn vào vị trí $d$</b>.</li>
-  </ul>
-</div>
+Gọi vị trí cuối cùng của người t là pos.  
+Khi đó: 
+- Người bên trái t có vị trí là $(pos - 1) \bmod n.$
+- Người bên phải t có vị trí là $(pos + 1) \bmod n.$
+
+Nhưng ta chỉ mới biết vị trí của họ, chứ chưa biết 2 người trái và phải đó là ai.    
+> Ý tưởng: Sử dụng phép biến đổi ngược. Nếu hàm F(x, p) lúc nãy ta xây dựng, biến vị trí cũ thành vị trí mới. Thì giờ ta xây dựng hàm $F^{-1}(x, p)$ để biến vị trí mới thành vị trí cũ.
+
+Trong một lượt, cũng với: 
+
+$$q = \left\lfloor \frac{p}{n} \right\rfloor, \qquad r = p \bmod n$$
+
+Giả sử, đang có vị trí cuối cùng là x.
+Ta đảo ngược lại r lần đổi chỗ dư: (Ngược lại so với hàm F) 
+
+$$
+F^{-1}(x, p) = \begin{cases}
+x + 1 & x \lt r \\
+0 & x = r \\ 
+x & x \gt r
+\end{cases}
+$$
+
+Gọi vị trí sau khi đảo ngược r lần còn dư là y. 
+Ta đảo ngược công thức q vòng hoàn chỉnh: 
+
+$$
+F^{-1}(x, p) = \begin{cases}
+0 & y = 0 \\
+1 + \bigl((y - 1 + q) \bmod (n - 1)\bigr) & y > 0
+\end{cases}
+$$
+
+Ở hàm đảo ngược, ta tính toán phần r lần đổi chỗ dư trước sau đó mới đến q vòng hoàn chỉnh. 
 
 ## Hướng làm 
 
-* **Cách 1 (Subtask nhỏ - Mô phỏng mảng thường):**
-  * Dùng sàng nguyên tố tìm $k$ số nguyên tố đầu tiên.
-  * Ở mỗi lượt, tính $d = p_i \bmod n$, sau đó dịch trái đoạn $[1 \dots d]$ sang $[0 \dots d-1]$ và gán phần tử cũ ở $0$ vào vị trí $d$.
-  * **Độ phức tạp:** $O(k \cdot n)$ — chạy tốt khi $n, k \le 5000$, nhưng sẽ TLE với giới hạn lớn.
-
-* **Cách 2 (Full điểm - Cấu trúc dữ liệu `rope` / Cây phân đoạn):**
-  * Thao tác *"xóa phần tử ở vị trí $0$ rồi chèn vào vị trí $d$"* chính là thao tác cắt/nối mảng động.
-  * Trong C++, thư viện mở rộng `__gnu_cxx::rope<int>` hỗ trợ xóa và chèn tại vị trí bất kỳ trong thời gian $O(\log n)$.
-  * **Độ phức tạp:** $O(P \log \log P + k \log n)$ (với $P \approx 7.4 \times 10^6$ là giới hạn sàng nguyên tố), chạy dưới $0.4\text{s}$.
+### Bước 1: Sử dụng sàng nguyên tố để lấy danh sách $p_i.$ 
+### Bước 2: Duyệt từ lượt 1 đến lượt k. Tìm vị trí pos cuối cùng của người t. (Sử dụng hàm $F$) 
+### Bước 3: Duyệt ngược từ lượt k về lượt 1. Tìm số hiệu của 2 người bên trái và phải. (Sử dụng hàm $F^{-1}$)
+### Bước 4: In ra kết quả là người bên trái và người bên phải. 
 
 ## Code mẫu C++
 
