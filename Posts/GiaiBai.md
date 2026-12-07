@@ -105,8 +105,8 @@ Lưu trữ đề bài, phân tích ý tưởng và lời giải chi tiết các 
 
 <div class="cf-join-bar">
   <div class="cf-join-info">
-    <span class="cf-join-title">🚀 Hệ thống chấm bài trực tuyến (Codeforces)</span>
-    <span class="cf-join-desc">Tham gia Group 1 lần duy nhất để mở quyền nộp code cho toàn bộ bài tập bên dưới.</span>
+    <span class="cf-join-title">🚀 Group Codeforce</span>
+    <span class="cf-join-desc">Tham gia vào group để có thể submit các bài tập.</span>
   </div>
   <a href="https://codeforces.com/group/rH26Rauhh3/contests" target="_blank" rel="noopener noreferrer" class="cf-join-btn">
     JOIN GROUP ↗
