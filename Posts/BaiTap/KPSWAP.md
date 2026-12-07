@@ -440,7 +440,7 @@ Khi đó:
 - Người bên phải t có vị trí là $(pos + 1) \bmod n.$
 
 Nhưng ta chỉ mới biết vị trí của họ, chứ chưa biết 2 người trái và phải đó là ai.    
-> Ý tưởng: Sử dụng phép biến đổi ngược. Nếu hàm F(x, p) lúc nãy ta xây dựng, biến vị trí cũ thành vị trí mới. Thì giờ ta xây dựng hàm $F^{-1}(x, p)$ để biến vị trí mới thành vị trí cũ.
+> Ý tưởng: Sử dụng phép biến đổi ngược. Nếu hàm F(x, p) lúc nãy ta xây dựng, biến vị trí cũ thành vị trí mới, thì giờ ta xây dựng hàm $F^{-1}(x, p)$ để biến vị trí mới thành vị trí cũ.
 
 Trong một lượt, cũng với: 
 
