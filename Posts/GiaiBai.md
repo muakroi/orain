@@ -4,53 +4,73 @@ title: Giải bài
 ---
 
 <style>
+  /* Thanh kêu gọi tham gia Group Codeforces */
+  .cf-join-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    background: linear-gradient(90deg, rgba(31, 111, 235, 0.12) 0%, #161b22 65%);
+    border: 1px solid #30363d;
+    border-left: 4px solid #58a6ff;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 18px 0 22px 0;
+  }
+
+  .cf-join-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .cf-join-title {
+    color: #f0f6fc;
+    font-weight: 700;
+    font-size: 0.98rem;
+  }
+
+  .cf-join-desc {
+    color: #8b949e;
+    font-size: 0.88rem;
+  }
+
+  /* Nút JOIN GROUP */
+  .cf-join-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(180deg, #2176ff 0%, #1f6feb 100%);
+    color: #ffffff !important;
+    font-size: 0.86rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 9px 16px;
+    border-radius: 6px;
+    border: 1px solid rgba(240, 246, 252, 0.15);
+    text-decoration: none !important;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(31, 111, 235, 0.25);
+    transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .cf-join-btn:hover {
+    background: linear-gradient(180deg, #388bfd 0%, #2176ff 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(56, 139, 253, 0.4);
+  }
+
+  .cf-join-btn:active {
+    transform: translateY(0);
+  }
+
   /* Danh sách trượt dọc từ trên xuống */
   .prob-list {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    margin-top: 20px;
-  }
-
-  /* Từng thanh bài tập (bấm vào cả thanh để mở bài) */
-  .prob-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    background-color: #161b22;
-    border: 1px solid #30363d;
-    border-radius: 8px;
-    padding: 14px 20px;
-    text-decoration: none !important;
-    transition: all 0.2s ease;
-  }
-
-  .prob-row:hover {
-    background-color: #1f242c;
-    border-color: #58a6ff;
-    transform: translateX(4px);
-  }
-
-  /* Tên bài */
-  .prob-title {
-    color: #f0f6fc;
-    font-size: 1.08rem;
-    font-weight: 700;
-    letter-spacing: 0.3px;
-  }
-
-  .prob-row:hover .prob-title {
-    color: #58a6ff;
-  }
-
-  /* Cụm nhãn bên phải */
-  .prob-badges {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
+    margin-top: 16px;
   }
 
   /* 3 mức độ khó: Dễ - Khá - Khó */
@@ -75,24 +95,23 @@ title: Giải bài
     background-color: rgba(248, 81, 73, 0.12);
     border: 1px solid rgba(248, 81, 73, 0.4);
   }
-
-  /* Nhãn thuật toán */
-  .algo-tag {
-    font-size: 0.8rem;
-    color: #8b949e;
-    background-color: #0d1117;
-    border: 1px solid #30363d;
-    padding: 3px 10px;
-    border-radius: 20px;
-  }
 </style>
 
-<a href="BaiViet.html" class="back-btn">← Quay lại </a>
+<a href="BaiViet.html" class="back-btn">← Quay lại</a>
 
 # 🧩 Giải Bài Tập
 
-Lưu trữ đề bài, phân tích ý tưởng và lời giải chi tiết các bài lập trình thi đấu hay.  
-Các bạn có thể nộp cái bài sau bằng cách join vào group này nha. [JOIN GROUP](https://codeforces.com/group/rH26Rauhh3/contests)
+Lưu trữ đề bài, phân tích ý tưởng và lời giải chi tiết các bài lập trình thi đấu hay.
+
+<div class="cf-join-bar">
+  <div class="cf-join-info">
+    <span class="cf-join-title">🚀 Hệ thống chấm bài trực tuyến (Codeforces)</span>
+    <span class="cf-join-desc">Tham gia Group 1 lần duy nhất để mở quyền nộp code cho toàn bộ bài tập bên dưới.</span>
+  </div>
+  <a href="https://codeforces.com/group/rH26Rauhh3/contests" target="_blank" rel="noopener noreferrer" class="cf-join-btn">
+    JOIN GROUP ↗
+  </a>
+</div>
 
 <div class="prob-list">
   <a href="BaiTap/KPSWAP.html" class="problem-card">
