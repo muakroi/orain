@@ -8,6 +8,7 @@ memory: 256MB
 difficulty: Khá
 tags: [Số học, Mô phỏng]
 submit_url: https://codeforces.com/group/rH26Rauhh3/contest/739682/problem/A
+has_solution: true
 ---
 
 <style>
