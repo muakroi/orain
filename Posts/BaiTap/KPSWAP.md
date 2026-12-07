@@ -446,19 +446,18 @@ Trong một lượt, cũng với:
 
 $$q = \left\lfloor \frac{p}{n} \right\rfloor, \qquad r = p \bmod n$$
 
-Giả sử, đang có vị trí cuối cùng là x.
+Giả sử, đang có vị trí cuối cùng là x và vị trí cũ trước đó là y. 
 Ta đảo ngược lại r lần đổi chỗ dư: (Ngược lại so với hàm F) 
 
 $$
-F^{-1}(x, p) = \begin{cases}
+y = \begin{cases}
 x + 1 & x \lt r \\
 0 & x = r \\ 
 x & x \gt r
 \end{cases}
 $$
 
-Gọi vị trí sau khi đảo ngược r lần còn dư là y. 
-Ta đảo ngược công thức q vòng hoàn chỉnh: 
+Sau đó, ta đảo ngược công thức q vòng hoàn chỉnh: 
 
 $$
 F^{-1}(x, p) = \begin{cases}
@@ -468,6 +467,40 @@ F^{-1}(x, p) = \begin{cases}
 $$
 
 Ở hàm đảo ngược, ta tính toán phần r lần đổi chỗ dư trước sau đó mới đến q vòng hoàn chỉnh. 
+
+### 6. Tóm lại công thức: 
+
+Ta có hàm $F(x, p)$ để tính ra vị trí mới của người đang ở vị trí x trong lượt p.
+
+$$
+F(x, p) = \begin{cases}
+p \bmod n & x = 0 \\
+\begin{cases}
+y - 1 & y \le r \\
+y & y \gt r 
+\end{cases} & x \ne 0, \qquad y = 1 + \bigl((x - 1 - q) \bmod (n - 1)\bigr) 
+\end{cases}
+$$
+
+Ta có hàm $F^{-1}(x, p)$ để tính ngược ra vị trí cũ của người đang ở vị trí mới là x trong lượt p. 
+Trước tiên, tính vị trí cũ (y) trong r lần đổi chỗ dư. 
+
+$$
+y = \begin{cases}
+x + 1 & x \lt r \\
+0 & x = r \\ 
+x & x \gt r
+\end{cases}
+$$
+
+Sau đó, dùng vị trí cũ (y) đó tính thêm q vòng trọn vẹn. 
+
+$$
+F^{-1}(x, p) = \begin{cases}
+0 & y = 0 \\
+1 + \bigl((y - 1 + q) \bmod (n - 1)\bigr) & y > 0
+\end{cases}
+$$
 
 ## Hướng làm 
 
