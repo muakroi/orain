@@ -91,7 +91,7 @@ title: Giải bài
 
 # 🧩 Giải Bài Tập
 
-Lưu trữ đề bài, phân tích ý tưởng và lời giải chi tiết các bài lập trình thi đấu hay.
+Lưu trữ đề bài, phân tích ý tưởng và lời giải chi tiết các bài lập trình thi đấu hay.  
 Các bạn có thể nộp cái bài sau, bằng cách join vào group này nha. (CLICK VÀO ĐÂY)[https://codeforces.com/group/rH26Rauhh3/contests]
 
 <div class="prob-list">
