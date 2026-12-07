@@ -26,3 +26,9 @@
   {% endfor %}
 </div>
 {% endif %}
+
+{% if page.submit_url %}
+  <a href="{{ page.submit_url }}" target="_blank" rel="noopener noreferrer" class="submit-btn">
+    Nộp bài trực tuyến ↗
+  </a>
+{% endif %}
