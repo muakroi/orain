@@ -96,11 +96,6 @@
         border-radius: 8px !important;
         border: 1px solid #30363d !important;
         padding: 20px !important;
-      }
-
-      /* Hiệu ứng nhích nhẹ, sáng viền và đổ bóng khi rê chuột vào từng thẻ */
-      .card,
-      div[class*="card"]:not(.card-grid):not([class*="grid"]):not([class*="list"]):not([class*="wrapper"]):not([class*="container"]) {
         transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
       }
 
@@ -227,8 +222,47 @@
       }
 
       /* =========================================================
-         5. KHUNG TIÊU ĐỀ BÀI TẬP (CĂN GIỮA & NỔI BẬT)
+         5. ĐẦU TRANG BÀI TẬP: THANH NÚT, KHUNG TIÊU ĐỀ & TAB
       ========================================================= */
+      .prob-top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      
+      .prob-top-bar .back-btn {
+        margin: 0 !important;
+      }
+      
+      .submit-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(180deg, #2ea043 0%, #238636 100%);
+        color: #ffffff !important;
+        font-size: 0.9rem;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        padding: 8px 18px;
+        border-radius: 6px;
+        border: 1px solid rgba(240, 246, 252, 0.15);
+        text-decoration: none !important;
+        box-shadow: 0 2px 6px rgba(35, 134, 54, 0.25);
+        transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+      }
+      
+      .submit-btn:hover {
+        background: linear-gradient(180deg, #3fb950 0%, #2ea043 100%);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(46, 160, 67, 0.4);
+      }
+      
+      .submit-btn:active {
+        transform: translateY(0);
+      }
+
       .prob-banner {
         position: relative;
         display: flex;
@@ -243,7 +277,6 @@
         overflow: hidden;
       }
 
-      /* Thanh viền nhấn 1 màu xanh dương phát sáng nhẹ ở cạnh trên */
       .prob-banner::before {
         content: "";
         position: absolute;
@@ -290,7 +323,6 @@
         letter-spacing: -0.2px;
       }
 
-      /* Đường kẻ phân cách mờ hai đầu ở chính giữa */
       .prob-divider {
         width: 85%;
         max-width: 520px;
@@ -299,7 +331,6 @@
         margin: 16px auto !important;
       }
 
-      /* Thanh thông số Thời gian - Bộ nhớ - Độ khó căn giữa */
       .prob-meta-bar {
         display: flex;
         flex-wrap: wrap;
@@ -339,14 +370,13 @@
         border: 1px solid rgba(251, 191, 36, 0.35) !important;
       }
 
-      /* --- Thanh Dạng bài nằm dưới khung tiêu đề, trải ngang trái -> phải --- */
       .prob-tags-bar {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: flex-start;
         gap: 8px;
-        margin: 0 0 24px 0 !important;
+        margin: 0 0 20px 0 !important;
       }
 
       .banner-topic-btn {
@@ -403,9 +433,60 @@
         from { opacity: 0; transform: translateX(-8px); }
         to   { opacity: 1; transform: translateX(0); }
       }
+
+      .prob-tabs {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 18px 0 22px 0;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #30363d !important;
+      }
+      
+      button.prob-tab-btn {
+        background-color: transparent !important;
+        color: #8b949e !important;
+        border: 1px solid transparent !important;
+        border-radius: 6px !important;
+        padding: 8px 16px !important;
+        font-size: 0.95rem !important;
+        font-weight: 600 !important;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.2s ease;
+      }
+      
+      button.prob-tab-btn:hover {
+        background-color: #161b22 !important;
+        color: #f0f6fc !important;
+        border-color: #30363d !important;
+      }
+      
+      button.prob-tab-btn.active {
+        background-color: #161b22 !important;
+        color: #58a6ff !important;
+        border: 1px solid #58a6ff !important;
+        box-shadow: 0 0 10px rgba(88, 166, 255, 0.15) !important;
+      }
+      
+      .prob-tab-panel {
+        display: none;
+      }
+      
+      .prob-tab-panel.active {
+        display: block;
+        animation: probTabFadeIn 0.2s ease;
+      }
+      
+      @keyframes probTabFadeIn {
+        from { opacity: 0; transform: translateY(4px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
       
       /* =========================================================
-         6. KHUNG VÍ DỤ INPUT / OUTPUT
+         6. KHUNG VÍ DỤ INPUT / OUTPUT & HÌNH MINH HỌA
       ========================================================= */
       .test-grid {
         display: grid;
@@ -425,7 +506,7 @@
         background-color: #161b22 !important;
         border: 1px solid #30363d !important;
         border-radius: 8px !important;
-        padding: 0 !important; /* Gỡ padding 20px từ quy tắc div[class*="box"] */
+        padding: 0 !important;
         overflow: hidden;
         display: flex;
         flex-direction: column;
@@ -476,6 +557,22 @@
         font-size: 0.95rem !important;
         line-height: 1.5 !important;
         overflow-x: auto;
+      }
+
+      .diagram-box {
+        background-color: #161b22 !important;
+        border: 1px solid #30363d !important;
+        border-radius: 8px !important;
+        padding: 16px !important;
+        margin: 14px 0 !important;
+        text-align: center;
+        overflow-x: auto;
+      }
+
+      .diagram-caption {
+        font-size: 0.9rem;
+        color: #8b949e;
+        margin-top: 8px;
       }
 
       /* =========================================================
@@ -532,7 +629,7 @@
       }
       
       /* =========================================================
-      8. KHUNG NHẬN XÉT & LƯU Ý (BLOCKQUOTE)
+         8. KHUNG NHẬN XÉT & LƯU Ý (BLOCKQUOTE)
       ========================================================= */
       .main-content blockquote {
         background: linear-gradient(90deg, rgba(56, 189, 248, 0.12) 0%, #161b22 100%) !important;
@@ -543,7 +640,7 @@
         border-radius: 0 8px 8px 0 !important;
         padding: 14px 18px !important;
         margin: 18px 0 !important;
-        color: #e6edf3 !important; /* Chữ trắng sáng rõ nét */
+        color: #e6edf3 !important;
         font-style: normal !important;
       }
       
@@ -557,104 +654,8 @@
       }
       
       .main-content blockquote strong {
-        color: #38bdf8 !important; /* Làm nổi bật cụm từ in đậm đầu nhận xét */
+        color: #38bdf8 !important;
       }
-
-      /* Thanh điều hướng phía trên khung tên bài */
-      .prob-top-bar {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 16px;
-      }
-      
-      .prob-top-bar .back-btn {
-        margin: 0 !important;
-      }
-      
-      /* Nút SUBMIT */
-      .submit-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background: linear-gradient(180deg, #2ea043 0%, #238636 100%);
-        color: #ffffff !important;
-        font-size: 0.9rem;
-        font-weight: 700;
-        letter-spacing: 0.6px;
-        padding: 8px 18px;
-        border-radius: 6px;
-        border: 1px solid rgba(240, 246, 252, 0.15);
-        text-decoration: none !important;
-        box-shadow: 0 2px 6px rgba(35, 134, 54, 0.25);
-        transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
-      }
-      
-      .submit-btn:hover {
-        background: linear-gradient(180deg, #3fb950 0%, #2ea043 100%);
-        transform: translateY(-1px);
-        box-shadow: 0 4px 12px rgba(46, 160, 67, 0.4);
-      }
-      
-      .submit-btn:active {
-        transform: translateY(0);
-      }
-
-      /* =========================================================
-         THANH CHUYỂN TAB ĐỀ BÀI / LỜI GIẢI
-         ========================================================= */
-      .prob-tabs {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        margin: 18px 0 22px 0;
-        padding-bottom: 12px;
-        border-bottom: 1px solid #30363d !important;
-      }
-      
-      button.prob-tab-btn {
-        background-color: transparent !important;
-        color: #8b949e !important;
-        border: 1px solid transparent !important;
-        border-radius: 6px !important;
-        padding: 8px 16px !important;
-        font-size: 0.95rem !important;
-        font-weight: 600 !important;
-        cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        transition: all 0.2s ease;
-      }
-      
-      button.prob-tab-btn:hover {
-        background-color: #161b22 !important;
-        color: #f0f6fc !important;
-        border-color: #30363d !important;
-      }
-      
-      button.prob-tab-btn.active {
-        background-color: #161b22 !important;
-        color: #58a6ff !important;
-        border: 1px solid #58a6ff !important;
-        box-shadow: 0 0 10px rgba(88, 166, 255, 0.15) !important;
-      }
-      
-      .prob-tab-panel {
-        display: none;
-      }
-      
-      .prob-tab-panel.active {
-        display: block;
-        animation: probTabFadeIn 0.2s ease;
-      }
-      
-      @keyframes probTabFadeIn {
-        from { opacity: 0; transform: translateY(4px); }
-        to { opacity: 1; transform: translateY(0); }
-      }
-        
     </style>
     
     <script>
@@ -675,6 +676,7 @@
         });
       }
 
+      // 2. Chuyển đổi tab Đề bài / Lời giải
       function switchProbTab(tabName, btn) {
         document.querySelectorAll('.prob-tab-btn').forEach(function(el) {
           el.classList.remove('active');
@@ -696,7 +698,7 @@
         }
       }
       
-      // 2. Đóng/mở ngăn chứa Dạng bài mượt theo đúng chiều rộng thật của các thẻ
+      // 3. Đóng/mở ngăn chứa Dạng bài mượt theo chiều rộng thật
       function toggleCardTags(e, btn) {
         e.preventDefault();
         e.stopPropagation();
@@ -717,14 +719,13 @@
         }
       }
 
-      // Đóng/mở danh sách Dạng bài nằm bên dưới khung tiêu đề
       function toggleBannerTopics(btn) {
         const bar = btn.closest('.prob-tags-bar');
         bar.classList.toggle('open');
         btn.classList.toggle('active');
       }
       
-      // 3. Tự động gắn nút Copy cho tất cả khung code trên trang
+      // 4. Tự động gắn nút Copy cho tất cả khung code trên trang
       document.addEventListener('DOMContentLoaded', function () {
         const codeBlocks = document.querySelectorAll('pre:not(.test-data)');
 
