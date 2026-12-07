@@ -328,7 +328,7 @@ Giả sử có 5 người, mảng ban đầu như sau:
 
 $$[1, 2, 3, 4, 5]$$
 
-#### Tường hợp $p \lt n$:
+#### Trường hợp $p \lt n$:
 
 Với p = 2, người ở vị trí xuất phát đổi chỗ với người bên phải liên tiếp 2 lần.  
 Ta thu được: 
