@@ -399,7 +399,7 @@ Như vừa nãy, ta có phân tích bản chất thì khi có q vòng đi trọn
 - Khi xoay, người ở vị trí 1 sẽ trở lại vị trí n - 1 (xoay vòng).
 
 Gọi y là vị trí mới của người ở vị trí $x \ne 0$.
-Sau một vòng, vị trí mới là:  
+Sau q vòng, vị trí mới là:  
 
 $$y = 1 + \bigl((x - 1 - q) \bmod (n - 1)\bigr)$$
 
