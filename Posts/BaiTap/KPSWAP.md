@@ -446,7 +446,7 @@ Trong một lượt, cũng với:
 
 $$q = \left\lfloor \frac{p}{n} \right\rfloor, \qquad r = p \bmod n$$
 
-Giả sử, đang có vị trí cuối cùng là x và vị trí cũ trước đó là y. 
+Giả sử, đang có vị trí cuối cùng là x và vị trí cũ trước đó là y.  
 Ta đảo ngược lại r lần đổi chỗ dư: (Ngược lại so với hàm F) 
 
 $$
