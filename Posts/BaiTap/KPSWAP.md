@@ -291,7 +291,9 @@ Họ thực hiện $k$ lượt di chuyển: ở lượt $i$, người đang đ�
 
 Kết thúc $3$ lượt, đứng bên phải người $1$ là **$3$** và bên trái là **$5$**.
 
----
+<details class="solution-spoiler">
+  <summary class="solution-toggle-btn">💡 Xem lời giải &amp; Code mẫu</summary>
+  <div class="solution-body" markdown="1">
 
 ## Góc nhìn ban đầu
 
