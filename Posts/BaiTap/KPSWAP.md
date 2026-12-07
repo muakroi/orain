@@ -312,7 +312,7 @@ Với giới hạn số nguyên tố này, ta có thể sử dụng sàng số n
 
 Ban đầu: 
 
-$$A = [0, 1, 2, \dots, n]$$
+$$A = [0, 1, 2, \dots, n - 1]$$
 
 Vị trí xuất phát là vị trí $0.$
 
