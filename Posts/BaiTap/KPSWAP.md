@@ -43,7 +43,7 @@ submit_url: https://codeforces.com/group/rH26Rauhh3/contest/739682/problem/A
   }
 </style>
 
-<a href="../GiaiBai.html" class="back-btn">← Quay lại </a>
+<!--<a href="../GiaiBai.html" class="back-btn">← Quay lại </a> -->
 
 {% include prob-header.html %}
 
