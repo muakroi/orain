@@ -7,7 +7,7 @@ time: 1.0s
 memory: 256MB
 difficulty: Khá
 tags: [Số học, Mô phỏng]
-submit_url: https://codeforces.com/group/ten-nhom-cua-ban/contest/123456/problem/A](https://codeforces.com/gym/739682/problem/A
+submit_url: https://codeforces.com/gym/739682/problem/A
 ---
 
 <style>
