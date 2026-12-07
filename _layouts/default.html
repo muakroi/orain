@@ -602,58 +602,57 @@
       }
 
       /* =========================================================
-         KHUNG ẨN/HIỆN LỜI GIẢI (SPOILER)
+         THANH CHUYỂN TAB ĐỀ BÀI / LỜI GIẢI
          ========================================================= */
-      details.solution-spoiler {
-        margin: 28px 0;
-        border: 1px solid #30363d;
-        border-radius: 8px;
-        background-color: #161b22;
-        overflow: hidden;
-      }
-      
-      summary.solution-toggle-btn {
-        list-style: none;
-        cursor: pointer;
-        padding: 14px 20px;
-        font-weight: 700;
-        font-size: 1rem;
-        color: #58a6ff;
-        background-color: #161b22;
+      .prob-tabs {
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        user-select: none;
-        transition: background-color 0.2s ease, color 0.2s ease;
+        gap: 8px;
+        margin: 18px 0 22px 0;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #30363d !important;
       }
       
-      summary.solution-toggle-btn::-webkit-details-marker {
+      button.prob-tab-btn {
+        background-color: transparent !important;
+        color: #8b949e !important;
+        border: 1px solid transparent !important;
+        border-radius: 6px !important;
+        padding: 8px 16px !important;
+        font-size: 0.95rem !important;
+        font-weight: 600 !important;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.2s ease;
+      }
+      
+      button.prob-tab-btn:hover {
+        background-color: #161b22 !important;
+        color: #f0f6fc !important;
+        border-color: #30363d !important;
+      }
+      
+      button.prob-tab-btn.active {
+        background-color: #161b22 !important;
+        color: #58a6ff !important;
+        border: 1px solid #58a6ff !important;
+        box-shadow: 0 0 10px rgba(88, 166, 255, 0.15) !important;
+      }
+      
+      .prob-tab-panel {
         display: none;
       }
       
-      summary.solution-toggle-btn:hover {
-        background-color: #1c2128;
-        color: #79c0ff;
+      .prob-tab-panel.active {
+        display: block;
+        animation: probTabFadeIn 0.2s ease;
       }
       
-      summary.solution-toggle-btn::after {
-        content: "▸";
-        font-size: 1.1rem;
-        transition: transform 0.2s ease;
-      }
-      
-      details.solution-spoiler[open] summary.solution-toggle-btn {
-        border-bottom: 1px solid #30363d;
-        background-color: #1c2128;
-      }
-      
-      details.solution-spoiler[open] summary.solution-toggle-btn::after {
-        transform: rotate(90deg);
-      }
-      
-      .solution-body {
-        padding: 20px 24px;
-        background-color: #0d1117;
+      @keyframes probTabFadeIn {
+        from { opacity: 0; transform: translateY(4px); }
+        to { opacity: 1; transform: translateY(0); }
       }
         
     </style>
@@ -676,6 +675,27 @@
         });
       }
 
+      function switchProbTab(tabName, btn) {
+        document.querySelectorAll('.prob-tab-btn').forEach(function(el) {
+          el.classList.remove('active');
+        });
+        document.querySelectorAll('.prob-tab-panel').forEach(function(panel) {
+          panel.classList.remove('active');
+        });
+      
+        if (btn) btn.classList.add('active');
+      
+        var target = document.getElementById('tab-' + tabName);
+        if (target) {
+          target.classList.add('active');
+          if (window.MathJax && MathJax.typesetPromise) {
+            MathJax.typesetPromise([target]).catch(function(err) {
+              console.log(err);
+            });
+          }
+        }
+      }
+      
       // 2. Đóng/mở ngăn chứa Dạng bài mượt theo đúng chiều rộng thật của các thẻ
       function toggleCardTags(e, btn) {
         e.preventDefault();
