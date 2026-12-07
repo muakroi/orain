@@ -18,7 +18,7 @@
       };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-
+    
     <style>
       /* =========================================================
          1. CÀI ĐẶT GỐC & XÓA VIỀN THỪA CỦA THEME MẶC ĐỊNH
@@ -599,6 +599,61 @@
       
       .submit-btn:active {
         transform: translateY(0);
+      }
+
+      /* =========================================================
+         KHUNG ẨN/HIỆN LỜI GIẢI (SPOILER)
+         ========================================================= */
+      details.solution-spoiler {
+        margin: 28px 0;
+        border: 1px solid #30363d;
+        border-radius: 8px;
+        background-color: #161b22;
+        overflow: hidden;
+      }
+      
+      summary.solution-toggle-btn {
+        list-style: none;
+        cursor: pointer;
+        padding: 14px 20px;
+        font-weight: 700;
+        font-size: 1rem;
+        color: #58a6ff;
+        background-color: #161b22;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        user-select: none;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+      
+      summary.solution-toggle-btn::-webkit-details-marker {
+        display: none;
+      }
+      
+      summary.solution-toggle-btn:hover {
+        background-color: #1c2128;
+        color: #79c0ff;
+      }
+      
+      summary.solution-toggle-btn::after {
+        content: "▸";
+        font-size: 1.1rem;
+        transition: transform 0.2s ease;
+      }
+      
+      details.solution-spoiler[open] summary.solution-toggle-btn {
+        border-bottom: 1px solid #30363d;
+        background-color: #1c2128;
+      }
+      
+      details.solution-spoiler[open] summary.solution-toggle-btn::after {
+        transform: rotate(90deg);
+      }
+      
+      .solution-body {
+        padding: 20px 24px;
+        background-color: #0d1117;
       }
         
     </style>
