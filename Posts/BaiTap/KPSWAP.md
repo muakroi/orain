@@ -403,8 +403,10 @@ Sau một vòng, vị trí mới là:
 
 $$y = 1 + \bigl((x - 1 - q) \bmod (n - 1)\bigr)$$
 
-Tại sao lại có $x - 1?$ Vì vị trí 0 luôn giữ nguyên, chỉ có n - 1 vị trí còn lại là xoay vòng.  
+Tại sao lại có $x - 1?$ Vì vị trí 0 luôn giữ nguyên, chỉ có n - 1 vị trí còn lại là xoay vòng. 
+
 Tại sao lại có $\bmod (n - 1)?$ Vì khi ta chỉ trừ đi q vòng, thì đó chỉ mới là dịch sang trái. Ta phải $\bmod (n - 1)$ thì vị trí sẽ được bù vào đúng phần xoay vòng bị mất.  
+
 Tại sao phải cộng thêm 1? Vì ta đang sử dụng vị trí tạm thời là $x - 1$ để sử dụng phép modulo, nên sau khi tính xong phải trả lại 1 để về vị trí ban đầu.  
 
 **Lưu ý:** Cần đảm bảo modulo không bị âm.  
@@ -469,10 +471,10 @@ $$
 
 ## Hướng làm 
 
-### Bước 1: Sử dụng sàng nguyên tố để lấy danh sách $p_i.$ 
-### Bước 2: Duyệt từ lượt 1 đến lượt k. Tìm vị trí pos cuối cùng của người t. (Sử dụng hàm $F$) 
-### Bước 3: Duyệt ngược từ lượt k về lượt 1. Tìm số hiệu của 2 người bên trái và phải. (Sử dụng hàm $F^{-1}$)
-### Bước 4: In ra kết quả là người bên trái và người bên phải. 
+#### Bước 1: Sử dụng sàng nguyên tố để lấy danh sách $p_i.$ 
+#### Bước 2: Duyệt từ lượt 1 đến lượt k. Tìm vị trí pos cuối cùng của người t. (Sử dụng hàm $F$) 
+#### Bước 3: Duyệt ngược từ lượt k về lượt 1. Tìm số hiệu của 2 người bên trái và phải. (Sử dụng hàm $F^{-1}$)
+#### Bước 4: In ra kết quả là người bên trái và người bên phải. 
 
 ## Code mẫu C++
 
