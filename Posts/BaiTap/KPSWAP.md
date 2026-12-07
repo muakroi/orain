@@ -507,7 +507,7 @@ $$
 #### Bước 1: Sử dụng sàng nguyên tố để lấy danh sách $p_i.$ 
 #### Bước 2: Duyệt từ lượt 1 đến lượt k. Tìm vị trí pos cuối cùng của người t. (Sử dụng hàm $F$) 
 #### Bước 3: Duyệt ngược từ lượt k về lượt 1. Tìm số hiệu của 2 người bên trái và phải. (Sử dụng hàm $F^{-1}$)
-#### Bước 4: In ra kết quả là người bên trái và người bên phải. 
+#### Bước 4: In ra kết quả lần lượt là người bên phải và người bên trái. 
 
 ## Code mẫu C++
 
