@@ -482,7 +482,7 @@ y & y \gt r
 \end{cases}
 $$
 
-Ta có hàm $F^{-1}(x, p)$ để tính ngược ra vị trí cũ của người đang ở vị trí mới là x trong lượt p. 
+Ta có hàm $F^{-1}(x, p)$ để tính ngược ra vị trí cũ của người đang ở vị trí mới là x trong lượt p.  
 Trước tiên, tính vị trí cũ (y) trong r lần đổi chỗ dư. 
 
 $$
