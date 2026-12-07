@@ -1,3 +1,13 @@
+<div class="prob-top-bar">
+  <a href="{{ page.back_url | default: '../GiaiBai.html' }}" class="back-btn">← Quay lại</a>
+
+  {% if page.submit_url %}
+    <a href="{{ page.submit_url }}" target="_blank" rel="noopener noreferrer" class="submit-btn">
+      SUBMIT
+    </a>
+  {% endif %}
+</div>
+
 <div class="prob-banner">
   <h1 class="prob-main-title">
     <span class="prob-id">{{ page.prob_id }}</span>
@@ -14,12 +24,6 @@
   </div>
 </div>
 
-{% if page.submit_url %}
-  <a href="{{ page.submit_url }}" target="_blank" rel="noopener noreferrer" class="submit-btn">
-    Nộp bài trực tuyến ↗
-  </a>
-{% endif %}
-
 {% if page.tags and page.tags.size > 0 %}
 <div class="prob-tags-bar">
   <button type="button" class="banner-topic-btn" onclick="toggleBannerTopics(this)">
@@ -32,4 +36,3 @@
   {% endfor %}
 </div>
 {% endif %}
-
