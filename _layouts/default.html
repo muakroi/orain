@@ -560,21 +560,45 @@
         color: #38bdf8 !important; /* Làm nổi bật cụm từ in đậm đầu nhận xét */
       }
 
+      /* Thanh điều hướng phía trên khung tên bài */
+      .prob-top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      
+      .prob-top-bar .back-btn {
+        margin: 0 !important;
+      }
+      
+      /* Nút SUBMIT */
       .submit-btn {
-        display: inline-block;
-        background-color: #238636;
-        color: #ffffff;
-        font-weight: 600;
-        padding: 8px 16px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(180deg, #2ea043 0%, #238636 100%);
+        color: #ffffff !important;
+        font-size: 0.9rem;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        padding: 8px 18px;
         border-radius: 6px;
-        border: 1px solid rgba(240, 246, 252, 0.1);
-        text-decoration: none;
-        margin-top: 10px;
-        transition: background-color 0.2s ease;
+        border: 1px solid rgba(240, 246, 252, 0.15);
+        text-decoration: none !important;
+        box-shadow: 0 2px 6px rgba(35, 134, 54, 0.25);
+        transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
       }
       
       .submit-btn:hover {
-        background-color: #2ea043;
+        background: linear-gradient(180deg, #3fb950 0%, #2ea043 100%);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(46, 160, 67, 0.4);
+      }
+      
+      .submit-btn:active {
+        transform: translateY(0);
       }
         
     </style>
