@@ -14,6 +14,12 @@
   </div>
 </div>
 
+{% if page.submit_url %}
+  <a href="{{ page.submit_url }}" target="_blank" rel="noopener noreferrer" class="submit-btn">
+    Nộp bài trực tuyến ↗
+  </a>
+{% endif %}
+
 {% if page.tags and page.tags.size > 0 %}
 <div class="prob-tags-bar">
   <button type="button" class="banner-topic-btn" onclick="toggleBannerTopics(this)">
@@ -27,8 +33,3 @@
 </div>
 {% endif %}
 
-{% if page.submit_url %}
-  <a href="{{ page.submit_url }}" target="_blank" rel="noopener noreferrer" class="submit-btn">
-    Nộp bài trực tuyến ↗
-  </a>
-{% endif %}
